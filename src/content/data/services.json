@@ -1,0 +1,38 @@
+[
+  {
+    "description": "Full-stack delivery of web platforms, from the first commit to something your users can actually log into. TypeScript end to end, tested, and documented well enough that handing it over is not an event.",
+    "id": "product-engineering",
+    "outcomes": [
+      "Greenfield web applications and APIs",
+      "Design systems and component libraries",
+      "Rescuing stalled or half-finished builds"
+    ],
+    "title": "Product engineering"
+  },
+  {
+    "description": "Infrastructure that is described in code rather than remembered by one person. Repeatable environments, sane pipelines, and a deployment story that does not involve anybody holding their breath.",
+    "id": "cloud-and-platform",
+    "outcomes": [
+      "Terraform-managed infrastructure",
+      "CI/CD pipelines and release automation",
+      "Self-hosted and cost-reduction migrations"
+    ],
+    "title": "Cloud & platform"
+  },
+  {
+    "description": "Practical applications of language models — retrieval over your own documents, assistants that cite their sources, and agent workflows that are scoped tightly enough to trust. No demos that fall over on the second question.",
+    "id": "ai-engineering",
+    "outcomes": [
+      "Retrieval-augmented generation over private data",
+      "Agent and tool-use workflows",
+      "Evaluation harnesses so you can tell if it got worse"
+    ],
+    "title": "AI engineering"
+  },
+  {
+    "description": "A second pair of eyes for the decisions that are expensive to reverse. Architecture reviews, technical due diligence, and honest answers about whether the thing you are about to build is worth building.",
+    "id": "technical-consulting",
+    "outcomes": ["Architecture and code reviews", "Technical due diligence", "Fractional lead engineering"],
+    "title": "Technical consulting"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "availability": "Taking on new work from Q1 2027",
+  "company": "Element 43 Consulting Limited",
+  "email": "kieran.oneill@element43.xyz",
+  "headline": "Kieran's the name, keyboard mashing until code works is my game.",
+  "intro": [
+    "Element 43 is the consultancy I run. I design, build and ship software for teams who would rather have one engineer who finishes things than a department that produces slide decks.",
+    "Most of my work lands in one of three places: web platforms in TypeScript, services and infrastructure in Go and Terraform, and the awkward AI-shaped problems everyone is suddenly expected to have an answer for.",
+    "I like small scopes, short feedback loops and code that the next person can read without a handover call."
+  ],
+  "location": "United Kingdom — remote, occasionally on-site",
+  "name": "Kieran O'Neill",
+  "registration": "Registered in England & Wales",
+  "social": {
+    "gitHub": "https://github.com/kieranroneill",
+    "linkedIn": "https://www.linkedin.com/in/kieranroneill",
+    "x": "https://x.com/kieranroneill",
+    "xId": "225894532"
+  },
+  "tagline": "Independent software engineering, cloud and AI consultancy."
+}

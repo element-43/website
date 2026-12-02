@@ -1,0 +1,32 @@
+[
+  {
+    "id": "languages",
+    "items": ["TypeScript", "JavaScript", "Go", "Python", "Shell", "HCL", "SQL"],
+    "title": "Languages"
+  },
+  {
+    "id": "front-end",
+    "items": ["React", "Next.js", "Vite", "zustand", "styled-components", "Testing Library", "Vitest"],
+    "title": "Front end"
+  },
+  {
+    "id": "back-end",
+    "items": ["Node.js", "NestJS", "REST", "GraphQL", "PostgreSQL", "MongoDB", "Redis"],
+    "title": "Back end & data"
+  },
+  {
+    "id": "infrastructure",
+    "items": ["Terraform", "Docker", "GitHub Actions", "AWS", "DigitalOcean", "Linux", "Self-hosting"],
+    "title": "Infrastructure"
+  },
+  {
+    "id": "ai",
+    "items": ["Retrieval-augmented generation", "Vector search", "Agent & tool use", "Prompt evaluation"],
+    "title": "AI & ML"
+  },
+  {
+    "id": "web3",
+    "items": ["Ethereum", "Polygon", "Algorand", "Smart contract integration"],
+    "title": "Web3"
+  }
+]

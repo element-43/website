@@ -1,0 +1,11 @@
+export { default as ArrowRightIcon } from './ArrowRightIcon';
+export { default as BannerLogoIcon } from './BannerLogoIcon';
+export { default as CrossIcon } from './CrossIcon';
+export { default as ExternalLinkIcon } from './ExternalLinkIcon';
+export { default as GitHubIcon } from './GitHubIcon';
+export { default as LinkedInIcon } from './LinkedInIcon';
+export { default as MailIcon } from './MailIcon';
+export { default as MenuIcon } from './MenuIcon';
+export { default as TerminalIcon } from './TerminalIcon';
+export { default as WhatsAppIcon } from './WhatsAppIcon';
+export { default as XIcon } from './XIcon';
