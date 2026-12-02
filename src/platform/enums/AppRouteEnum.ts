@@ -1,5 +1,6 @@
 enum AppRouteEnum {
   About = '/about',
+  Clients = '/clients',
   Contact = '/contact',
   GameOver = '/game-over',
   Home = '/',

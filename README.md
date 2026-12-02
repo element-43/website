@@ -75,14 +75,14 @@ Then open `http://localhost:8080`.
 Everything the site says about the business lives in JSON under [`src/content/data`](src/content/data), and is
 bundled at build time — there is no CMS and no runtime fetch. Edit the JSON, and the pages follow.
 
-| File               | Feeds                                                                          |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `company.json`     | The company name, tagline, headline, intro, availability and social links.     |
-| `team.json`        | The team page, including each member's avatar and skills.                      |
-| `services.json`    | The services page, and the summary list on the home page.                      |
-| `clients.json`     | The "who we have built for" section on the home page. Empty hides the section. |
-| `engagements.json` | The "ways to work together" cards on the services page.                        |
-| `principles.json`  | The "how we work" list on the about page.                                      |
+| File               | Feeds                                                                      |
+| ------------------ | -------------------------------------------------------------------------- |
+| `company.json`     | The company name, tagline, headline, intro, availability and social links. |
+| `team.json`        | The team page, including each member's avatar and skills.                  |
+| `services.json`    | The services page, and the summary list on the home page.                  |
+| `clients.json`     | The clients page. An empty array hides the teaser on the home page.        |
+| `engagements.json` | The "ways to work together" cards on the services page.                    |
+| `principles.json`  | The "how we work" list on the about page.                                  |
 
 Each file is typed by a matching interface in [`src/content/types`](src/content/types), so a wrong shape is a
 build error rather than a blank page.
@@ -93,18 +93,30 @@ Append an object to `clients.json`:
 
 ```json
 {
+  "delivered": "Replaced a spreadsheet with a routing API.",
+  "description": "A haulier moving pallets around the Midlands.",
   "id": "acme-logistics",
+  "logo": "logos/acme-logistics.svg",
   "name": "Acme Logistics",
   "sector": "Logistics",
-  "summary": "Replaced a spreadsheet with a routing API.",
   "url": "https://example.com"
 }
 ```
 
-`url` is optional; without it the name renders as plain text rather than a link.
+`description` says who the client is; `delivered` says what we built for them. They render as a full-width
+row, the logo on the left and the text on the right.
 
-A client who cannot be named publicly is listed by sector instead — add `"anonymous": true` and the name is
-never rendered, so it is safe to keep the real one in the file for your own reference.
+Logos go in `public/logos`. Many brands only publish a light mark made for a dark header — set
+`"logoBackground": "dark"` and the card sits it on a dark plate, rather than recolouring somebody else's
+trademark to suit ours.
+
+`url` and `logo` are both optional. A logo lives in `public/logos` and is referenced relative to `public`
+with no leading slash, the same convention as team avatars; a client without one simply has no logo frame.
+
+A client who cannot be named publicly is listed by sector instead — add `"anonymous": true` and the name, the
+logo, the description and the link are all withheld, so it is safe to keep the real ones in the file for your
+own reference. The description goes too, because it would identify them as surely as the name does; only the
+sector and what was built remain.
 
 ### Adding a team member
 
@@ -121,7 +133,8 @@ left out entirely when they are absent rather than rendering empty.
 
 ```
 src/
-├── <feature>/         a slice of the site: about, contact, content, easter-eggs, home, not-found, services, team
+├── <feature>/         a slice of the site: about, clients, contact, content, easter-eggs, home,
+│                       not-found, services, team
 │   ├── components/
 │   ├── constants/
 │   ├── data/

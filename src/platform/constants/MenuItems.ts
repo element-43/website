@@ -10,6 +10,10 @@ const MENU_ITEMS: MenuItem[] = [
     title: 'Services',
   },
   {
+    route: AppRouteEnum.Clients,
+    title: 'Clients',
+  },
+  {
     route: AppRouteEnum.About,
     title: 'About',
   },

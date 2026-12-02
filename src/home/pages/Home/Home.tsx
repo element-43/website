@@ -7,7 +7,7 @@ import Page from '@/platform/components/Page';
 import Paragraph from '@/platform/components/Paragraph';
 import RouteLink from '@/platform/components/RouteLink';
 import Section from '@/platform/components/Section';
-import { ClientList, Hero } from '@/home/components';
+import { Hero } from '@/home/components';
 
 // constants
 import { SITE_NAME } from '@/platform/constants';
@@ -41,6 +41,9 @@ const Services = styled.ul`
   padding: 0;
 `;
 
+// Lower-cased, because they read as a list mid-sentence rather than as headings.
+const SECTORS = [...new Set(CLIENTS.map(({ sector }) => sector.toLowerCase()))].sort();
+
 const Home: FC = () => (
   <Page description={COMPANY.tagline} title={SITE_NAME}>
     <Hero />
@@ -60,7 +63,13 @@ const Home: FC = () => (
 
     {CLIENTS.length > 0 && (
       <Section heading="Who we have built for" level={3}>
-        <ClientList clients={CLIENTS} />
+        <Paragraph>
+          We have built for teams in {new Intl.ListFormat('en-GB').format(SECTORS)}. The detail, and the names we are
+          allowed to print, are on the <RouteLink to={AppRouteEnum.Clients}>clients</RouteLink> page.
+        </Paragraph>
+        <Button to={AppRouteEnum.Clients} variant="secondary">
+          See the clients
+        </Button>
       </Section>
     )}
 

@@ -2,7 +2,7 @@
 import type { Client } from '@/content/types';
 
 interface Props {
-  clients: Client[];
+  client: Client;
 }
 
 export default Props;

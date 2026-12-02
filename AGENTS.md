@@ -94,16 +94,17 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 | Directory          | Holds                                                                           |
 | ------------------ | ------------------------------------------------------------------------------- |
 | `src/about/`       | The about page: who the company is, how it works, and the company details.      |
+| `src/clients/`     | The clients page and the client row.                                            |
 | `src/assets/`      | Files the build imports rather than serves as-is. Currently the VT323 fonts.    |
 | `src/contact/`     | The contact page.                                                               |
 | `src/content/`     | Every piece of site copy, as typed JSON. The only source of words in the build. |
 | `src/easter-eggs/` | The terminal, the Konami code, the barrel roll and the Asteroids game.          |
-| `src/home/`        | The home page: the hero, the services summary and the client list.              |
+| `src/home/`        | The home page: the hero, the services summary and the teaser for the clients.   |
 | `src/not-found/`   | The "game over" page, served for any unknown route.                             |
 | `src/platform/`    | The design system, the store, the theme tokens, routing and the app containers. |
 | `src/services/`    | The services page, its service cards and its engagement cards.                  |
 | `src/team/`        | The team page, the member card, the skill list and the pixel-reveal avatar.     |
-| `public/`          | Served verbatim: the favicon, and team photos under `public/avatars`.           |
+| `public/`          | Served verbatim: the favicon, `public/avatars` and `public/logos`.              |
 | `test/`            | The Vitest setup file and the helpers shared by the suite.                      |
 
 ### Inside `src/content/`
@@ -112,18 +113,24 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 with the type and re-exports it in screaming snake case. Pages read the constants, never the JSON. Changing the
 site's words should never mean touching a component.
 
-| File               | Feeds                                                                 |
-| ------------------ | --------------------------------------------------------------------- |
-| `company.json`     | The company name, tagline, headline, intro, availability and socials. |
-| `team.json`        | The team page: each member's avatar, bio, details and skills.         |
-| `services.json`    | The services page, and the summary list on the home page.             |
-| `clients.json`     | The client list on the home page. An empty array hides the section.   |
-| `engagements.json` | The "ways to work together" cards on the services page.               |
-| `principles.json`  | The "how we work" list on the about page.                             |
+| File               | Feeds                                                                    |
+| ------------------ | ------------------------------------------------------------------------ |
+| `company.json`     | The company name, tagline, headline, intro, availability and socials.    |
+| `team.json`        | The team page: each member's avatar, bio, details and skills.            |
+| `services.json`    | The services page, and the summary list on the home page.                |
+| `clients.json`     | The clients page. An empty array also hides the teaser on the home page. |
+| `engagements.json` | The "ways to work together" cards on the services page.                  |
+| `principles.json`  | The "how we work" list on the about page.                                |
 
-A client with `anonymous: true` is listed by sector and the name is never rendered, so the real one can stay
-in the file. On a team member, `focus` and `freeTime` are optional and their labels are omitted when absent;
-everything else is required.
+A client's `description` says who they are and `delivered` says what we built for them. Both appear on the
+clients page, as a full-width row with the logo to one side.
+
+`anonymous: true` withholds the name, the logo, the description **and** the link, leaving only the sector and
+the work — a description would identify a company as surely as its name does, so it cannot be an exception.
+The real values can therefore stay in the data file.
+
+On a team member, `focus` and `freeTime` are optional and their labels are omitted when absent; everything
+else is required.
 
 ### Inside `src/platform/`
 
@@ -285,6 +292,7 @@ branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 | -------------------- | ---------------------------------------------------------------------- |
 | `pnpm install`       | Installs dependencies.                                                 |
 | `pnpm dev`           | Starts the dev server on `PORT`, default 8080.                         |
+| `pnpm start`         | An alias for `pnpm dev`.                                               |
 | `pnpm build`         | Builds to `dist`. Does not type-check; `pnpm check` does.              |
 | `pnpm preview`       | Serves the built bundle.                                               |
 | `pnpm check`         | Formatting check, lint, type check and tests. Run this before pushing. |
@@ -301,12 +309,23 @@ branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Ask when explicitly needing to update this file.
 - If the design is unclear, ask for clarification.
 - Site copy is data. To change what the site says, edit `src/content/data/*.json` — not a component.
-- The pages are home, services, about, team, contact, and the "game over" page any unknown route falls to.
+- The pages are home, services, clients, about, team, contact, and the "game over" page any unknown route
+  falls to.
 - Adding a page means: a feature directory with `pages/<Name>/`, a member of `AppRouteEnum`, a `<Route>` in
   `platform/containers/App`, and an entry in `platform/constants/MenuItems.ts` if it belongs in the navigation.
   The terminal picks up menu routes automatically, so it needs no change.
-- A team member's photo goes in `public/avatars`, and `avatar` points at it relative to `public` with no
-  leading slash, so it still resolves when `VITE_BASE_URL` is not `/`.
+- Images that are referenced by the content data live in `public/` — team photos in `public/avatars`, client
+  logos in `public/logos`. The data points at them relative to `public` and with no leading slash, so they
+  still resolve when `VITE_BASE_URL` is not `/`.
+- Never recolour a client's logo to suit the site. Most brands only publish a light mark drawn for a dark
+  header; set `"logoBackground": "dark"` on the client and the card gives the mark the background it expects.
+- The home page names the industries worked in, derived from the clients' sectors, so adding a client updates
+  it. Nothing else lists them.
+- A logo taken from elsewhere is a trademark even when its copyright is clear. Check the client has agreed to
+  appear before one goes up, the same as for their name.
+- An SVG with a `viewBox` but no `width`/`height` has no intrinsic size, so `width: auto` computes to zero and
+  the image renders invisibly. Add both to a logo that is missing them, and change nothing else — the
+  Illustrator preamble on an exported SVG often declares entities the body references.
 - Environment variables are documented in `.env.example`. `.env.development` is committed and holds the dev
   defaults; a local `.env` overrides it and is not. `index.html` carries `%VITE_TITLE%` and `%VITE_DESCRIPTION%`
   placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.

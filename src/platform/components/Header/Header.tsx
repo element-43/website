@@ -38,18 +38,22 @@ const MenuItemLink = styled(Link)<{ $active: boolean }>`
   color: ${({ $active }) => ($active ? palette.brand.green300 : palette.greyScale.white)};
   font-size: 1.7rem;
   line-height: 2.3rem;
+  padding: 0 0 0 1.4rem;
+  position: relative;
 
   &::before {
-    content: '${({ $active }) => ($active ? '> ' : '')}';
+    content: '${({ $active }) => ($active ? '>' : '')}';
+    left: 0;
+    position: absolute;
   }
 `;
 const Navigation = styled.nav`
-  align-items: center;
+  align-items: flex-start;
   display: flex;
   flex-direction: column;
-  margin: 0 0 1rem;
+  margin: 0 auto 1rem;
   padding: 0;
-  width: 100%;
+  width: fit-content;
 `;
 const Aside = styled.div`
   flex-shrink: 0;

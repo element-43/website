@@ -36,7 +36,7 @@ const NotFound: FC = () => (
         'searching...',
         'ERR 404: no such page',
         '> suggest',
-        'try: /services /about /team /contact',
+        'try: /services /clients /about /team /contact',
       ].join('\n')}
     </Code>
     <Button to={AppRouteEnum.Home}>Insert coin</Button>

@@ -12,6 +12,7 @@ import { AppRouteEnum } from '@/platform/enums';
 
 // pages
 import About from '@/about/pages/About';
+import Clients from '@/clients/pages/Clients';
 import Contact from '@/contact/pages/Contact';
 import Home from '@/home/pages/Home';
 import NotFound from '@/not-found/pages/NotFound';
@@ -40,6 +41,7 @@ const App: FC<Props> = ({ logger }) => {
             <Route element={<Home />} path={AppRouteEnum.Home} />
             <Route element={<About />} path={AppRouteEnum.About} />
             <Route element={<Services />} path={AppRouteEnum.Services} />
+            <Route element={<Clients />} path={AppRouteEnum.Clients} />
             <Route element={<Team />} path={AppRouteEnum.Team} />
             <Route element={<Contact />} path={AppRouteEnum.Contact} />
             <Route element={<NotFound />} path={AppRouteEnum.GameOver} />

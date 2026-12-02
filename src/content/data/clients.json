@@ -1,8 +1,47 @@
 [
   {
+    "delivered": "An embedded web-player to stream the 2018 winter Olympics via the Eurosport website.",
+    "description": "A factual and documentary television network, and the owner of Eurosport, which held the European broadcast rights to the 2018 winter Olympics.",
     "id": "discovery-channel",
+    "logo": "logos/discovery-channel.svg",
     "name": "Discovery Channel",
-    "sector": "Media",
-    "summary": "Built the web-player to stream the 2018 winter Olympics via the Eurosport website."
+    "sector": "Media"
+  },
+  {
+    "delivered": "A web app that matched the iOS app in features, but tailored for the world of web.",
+    "description": "A mental health platform founded by NHS doctors, combining digital screening, guided exercises and direct pathways to therapy. Regulated as a medical device.",
+    "id": "mindstep",
+    "logo": "logos/mindstep.svg",
+    "logoBackground": "dark",
+    "name": "Mindstep",
+    "sector": "Mental Health",
+    "url": "https://letsmindstep.com"
+  },
+  {
+    "delivered": "Reworked the sign-in flow, A/B testing each change so the effect on member retention was measured rather than assumed.",
+    "description": "A UK renewable energy supplier, until it entered administration in 2021 and its customers transferred to Octopus Energy.",
+    "id": "bulb",
+    "logo": "logos/bulb.svg",
+    "name": "Bulb",
+    "sector": "Energy"
+  },
+  {
+    "delivered": "Full-stack design and build of the platform, from the interface down to the infrastructure.",
+    "description": "An AI-native banking platform built around shared accounts, for families, flatmates and teams whose money decisions are not made alone.",
+    "id": "nettle",
+    "logo": "logos/nettle.svg",
+    "name": "Nettle",
+    "sector": "Fintech",
+    "url": "https://banknettle.com"
+  },
+  {
+    "delivered": "Backend engineering for the trading agents at the centre of the network\u2019s AI-native product.",
+    "description": "An Ethereum layer-2 built with Optimism, where the headline product is verifiable AI trading agents working across its own perpetuals exchange and DeFi ecosystem.",
+    "id": "mode-network",
+    "logo": "logos/mode.svg",
+    "logoBackground": "dark",
+    "name": "Mode Network",
+    "sector": "Finance",
+    "url": "https://www.mode.network"
   }
 ]
