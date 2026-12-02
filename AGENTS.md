@@ -3,8 +3,7 @@
 ## About This Project
 
 The portfolio site for **Element 43 Consulting Limited** — the independent software engineering, cloud and AI
-consultancy run by Kieran O'Neill. It is a static single-page app deployed to GitHub Pages at
-[element43.xyz](https://element43.xyz).
+consultancy. It is a static single-page app deployed to GitHub Pages at [element43.xyz](https://element43.xyz).
 
 The design is deliberately retro: a VT323 pixel typeface, a purple-and-green palette, hard edges and offset
 shadows. Keep that voice. Some of it is load-bearing fun — there is a terminal behind the backtick key, a
@@ -80,8 +79,8 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 | `src/not-found/`      | The "game over" page, served for any unknown route.                             |
 | `src/platform/`       | The design system, the store, the theme tokens, routing and the app containers. |
 | `src/portfolio/`      | The portfolio page and its project card.                                        |
-| `src/test-utilities/` | `renderWithProviders` and friends. Never imported by application code.          |
 | `src/types/store/`    | `State`, `StateCreator`, `SliceOptions` and `Store`.                            |
+| `test/utilities/` | `renderWithProviders` and friends. Never imported by application code.          |
 
 ### Inside `src/content/`
 
@@ -108,7 +107,22 @@ site's words should never mean touching a component.
 
 ### Markdown
 
-- DO NOT add manual wraps to markdown files.
+- *DO NOT* add manual wraps to markdown files.
+- All files *MUST* have a table of contents (excluding [`AGENTS.md`](./AGENTS.md)) after a title and, if included, the description:
+```markdown
+---
+
+### Table of contents
+
+- [1. Overview](#-1-overview)
+  - [1.1. Architecture](#11-architecture)
+```
+- All headings *MUST* use numbering (excluding [`AGENTS.md`](./AGENTS.md)): `## 1. ...`, `### 1.1. ...`, `#### 1.1.1. ....`.
+  - After the fourth level, avoid using numbering.
+- Lean into appropriate emojis for second level headings (excluding [`AGENTS.md`](./AGENTS.md)).
+```markdown
+## 🔭 1. Overview
+```
 
 ### TypeScript
 
@@ -176,7 +190,7 @@ portfolio/components/Button/
 
 - Strict TypeScript. No `any`, no non-null assertions outside tests, no `@ts-expect-error` without a comment
   explaining what is being worked around.
-- `pnpm types:check`, `pnpm lint`, `pnpm prettier` and `pnpm test` must all pass before a change is done.
+- `pnpm typecheck`, `pnpm lint`, `pnpm format` and `pnpm test` must all pass before a change is done.
 - Add a dependency only when the alternative is materially worse. `useMediaQuery` replaced `react-responsive`
   in twenty lines; prefer that trade.
 - Comments explain _why_. The code already says what.
