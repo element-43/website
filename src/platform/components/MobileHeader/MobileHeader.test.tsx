@@ -69,6 +69,41 @@ describe('<MobileHeader />', () => {
     expect(window.getComputedStyle(overlay).pointerEvents).toBe('none');
   });
 
+  it('should cover the page without relying on the animation landing', async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<MobileHeader />);
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+
+    // Nothing animates here, so these are the declared values. A tile left at 0 would be a hole in the
+    // curtain that never closes.
+    tilesOf(container).forEach((tile) => expect(window.getComputedStyle(tile).opacity).toBe('1'));
+  });
+
+  it('should back the curtain with the brand colour once open, so a missing tile cannot show a hole', async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<MobileHeader />);
+
+    // jsdom reports a transparent background as rgba(0, 0, 0, 0).
+    const transparent = ['transparent', 'rgba(0, 0, 0, 0)'];
+
+    expect(transparent).toContain(window.getComputedStyle(curtainOf(container)).backgroundColor);
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+
+    expect(transparent).not.toContain(window.getComputedStyle(curtainOf(container)).backgroundColor);
+  });
+
+  it('should clear every tile once closed', async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<MobileHeader />);
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    await user.click(screen.getByRole('button', { name: 'Close menu' }));
+
+    tilesOf(container).forEach((tile) => expect(window.getComputedStyle(tile).opacity).toBe('0'));
+  });
+
   it('should render a link for every menu item once opened', async () => {
     const user = userEvent.setup();
 

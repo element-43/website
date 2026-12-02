@@ -247,6 +247,9 @@ Two rules these share, and any new effect must follow:
   the whole reason `Svg` takes `path` as a prop rather than as a child — it needs it for the `clipPath` too.
 - **Delays are deterministic**, derived from a cell's position or a fixed hash, never `Math.random`. A render
   must not reshuffle an animation, and a test must be able to assert the order.
+- **An animation must never be the only thing that produces the settled state.** Declare where a thing ends
+  up and let the animation cover the journey with `both`, so a tile whose animation is dropped or never
+  scheduled settles correct rather than stranded. A curtain built the other way round leaves permanent holes.
 - **A full-screen cover must stop catching clicks when it is closed.** The menu curtain still spans the
   viewport once its tiles are transparent, so the overlay carries `pointer-events: none` unless the menu is
   open, and the menu itself animates to `visibility: hidden` so its links leave the tab order.

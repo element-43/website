@@ -35,6 +35,16 @@ describe('<Avatar />', () => {
     tiles.forEach((tile) => expect(tile).toBeEmptyDOMElement());
   });
 
+  it('should uncover the photo without relying on the animation landing', () => {
+    // No IntersectionObserver in jsdom, so the component reveals immediately; nothing animates either, so
+    // these are the declared values.
+    const { container } = render(<Avatar alt="Kieran O'Neill" src="avatars/kieran_oneill.jpg" />);
+
+    [...container.querySelectorAll('span[aria-hidden="true"]')].forEach((tile) =>
+      expect(window.getComputedStyle(tile).opacity).toBe('0')
+    );
+  });
+
   it('should give the photo its intrinsic size, so the card does not jump as it loads', () => {
     render(<Avatar alt="Kieran O'Neill" src="avatars/kieran_oneill.jpg" />);
 

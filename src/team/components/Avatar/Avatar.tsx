@@ -12,7 +12,7 @@ import { createTiles } from '@/platform/utilities';
 
 const COLUMNS = 12;
 /** The tile is either there or it is not — no fade, or it stops reading as a pixel. */
-const PICK_MS = 1;
+const PICK_MS = 32;
 const TONES = [palette.brand.purple400, palette.brand.purple500, palette.brand.purple600];
 
 const pickAwayAnimation = keyframes`
@@ -34,13 +34,18 @@ const Tile = styled.span<{ $delayMs: number; $height: number; $revealed: boolean
   display: block;
   /* The extra pixel closes the sub-pixel seams that would otherwise leak the photo through the cover. */
   height: calc(${({ $height }) => $height}% + 1px);
+  /**
+   * The settled state is declared rather than left to the animation's fill, so a tile whose animation never
+   * runs cannot stay stuck over the photo.
+   */
+  opacity: ${({ $revealed }) => ($revealed ? 0 : 1)};
   position: absolute;
   width: calc(${({ $width }) => $width}% + 1px);
 
   ${({ $delayMs, $revealed }) =>
     $revealed &&
     css`
-      animation: ${PICK_MS}ms steps(1) ${$delayMs}ms forwards ${pickAwayAnimation};
+      animation: ${PICK_MS}ms steps(1) ${$delayMs}ms both ${pickAwayAnimation};
     `}
 `;
 const Wrapper = styled.div`

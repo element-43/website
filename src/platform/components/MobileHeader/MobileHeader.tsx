@@ -24,6 +24,8 @@ import { createTiles } from '@/platform/utilities';
 const CURTAIN_COLUMNS = 8;
 const CURTAIN_ROWS = 16;
 const CURTAIN_STEP_MS = 3;
+/** Short, but long enough for the browser to schedule properly; `steps(1)` keeps the flip hard. */
+const TILE_MS = 32;
 const CURTAIN_MS = (CURTAIN_COLUMNS * CURTAIN_ROWS - 1) * CURTAIN_STEP_MS;
 const CONTENT_MS = 200;
 const TONES = [palette.brand.purple400, palette.brand.purple500, palette.brand.purple600];
@@ -44,13 +46,21 @@ const tileOutAnimation = keyframes`
   from { opacity: 1; }
   to { opacity: 0; }
 `;
-const Curtain = styled.div`
+const Curtain = styled.div<{ $open: boolean }>`
   bottom: 0;
   left: 0;
   overflow: hidden;
   position: absolute;
   right: 0;
   top: 0;
+
+  /**
+   * Once every tile has landed, the curtain itself goes solid behind them. The tiles are opaque so this is
+   * invisible in the normal case; it only matters if one of them fails to arrive, where it shows the brand
+   * colour instead of a hole. On the way out it clears immediately, so the tiles still reveal the page.
+   */
+  background-color: ${({ $open }) => ($open ? palette.brand.purple500 : 'transparent')};
+  transition: background-color 0s ${({ $open }) => ($open ? `${CURTAIN_MS + TILE_MS}ms` : '0s')};
 `;
 const CurtainTile = styled.span<{
   $delayMs: number;
@@ -67,7 +77,12 @@ const CurtainTile = styled.span<{
   /* The extra pixel closes the sub-pixel seams that would otherwise let the page show through. */
   height: calc(${({ $height }) => $height}% + 1px);
   left: ${({ $left }) => $left}%;
-  opacity: 0;
+  /**
+   * The settled state is declared rather than left to the animation's fill. A tile whose animation never
+   * runs — a dropped frame, a backgrounded tab — would otherwise stay in its start state for good, which
+   * shows up as a permanent hole in the curtain.
+   */
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
   position: absolute;
   top: ${({ $top }) => $top}%;
   width: calc(${({ $width }) => $width}% + 1px);
@@ -76,14 +91,14 @@ const CurtainTile = styled.span<{
       return '';
     }
 
-    // Opening, the curtain goes up first. Closing, it waits for the menu to fade before coming apart.
+    // `both`, so the start state is held through the delay and the end state after it. Opening, the curtain
+    // goes up first; closing, it waits for the menu to fade before coming apart.
     return $open
       ? css`
-          animation: 1ms steps(1) ${$delayMs}ms forwards ${tileInAnimation};
+          animation: ${TILE_MS}ms steps(1) ${$delayMs}ms both ${tileInAnimation};
         `
       : css`
-          animation: 1ms steps(1) ${CONTENT_MS + $delayMs}ms forwards ${tileOutAnimation};
-          opacity: 1;
+          animation: ${TILE_MS}ms steps(1) ${CONTENT_MS + $delayMs}ms both ${tileOutAnimation};
         `;
   }}
 `;
@@ -183,7 +198,7 @@ const MobileHeader: FC = () => {
         </IconButton>
       </MenuIconContainer>
       <Overlay $open={open} $prevOpen={prevOpen}>
-        <Curtain aria-hidden="true">
+        <Curtain $open={open} aria-hidden="true">
           {tiles.map(({ delayMs, height, left, tone, top, width }, index) => (
             <CurtainTile
               $delayMs={delayMs}
