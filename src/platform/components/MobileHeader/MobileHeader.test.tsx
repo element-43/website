@@ -80,6 +80,18 @@ describe('<MobileHeader />', () => {
     tilesOf(container).forEach((tile) => expect(window.getComputedStyle(tile).opacity).toBe('1'));
   });
 
+  it('should settle every tile on one colour, so the open menu is not a patchwork', async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<MobileHeader />);
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+
+    // The shades belong to the animation, which jsdom does not run, so what is left is where a tile ends up.
+    const colours = new Set(tilesOf(container).map((tile) => window.getComputedStyle(tile).backgroundColor));
+
+    expect(colours.size).toBe(1);
+  });
+
   it('should back the curtain with the brand colour once open, so a missing tile cannot show a hole', async () => {
     const user = userEvent.setup();
     const { container } = renderWithProviders(<MobileHeader />);

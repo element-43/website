@@ -26,6 +26,8 @@ const CURTAIN_ROWS = 16;
 const CURTAIN_STEP_MS = 3;
 /** Short, but long enough for the browser to schedule properly; `steps(1)` keeps the flip hard. */
 const TILE_MS = 32;
+/** How long a tile holds its own shade before resolving to the curtain's. */
+const TONE_MS = 180;
 const CURTAIN_MS = (CURTAIN_COLUMNS * CURTAIN_ROWS - 1) * CURTAIN_STEP_MS;
 const CONTENT_MS = 200;
 const TONES = [palette.brand.purple400, palette.brand.purple500, palette.brand.purple600];
@@ -46,6 +48,17 @@ const tileOutAnimation = keyframes`
   from { opacity: 1; }
   to { opacity: 0; }
 `;
+/**
+ * The shades are how the curtain assembles, not how it ends up. A tile arrives in its own and then resolves
+ * to the curtain's, so the finished menu is one flat colour rather than the patchwork the tiles came in as.
+ * Built once per shade at module scope, since a keyframes built during render is a new animation every time.
+ */
+const TONE_ANIMATIONS = TONES.map(
+  (tone) => keyframes`
+    from { background-color: ${tone}; }
+    to { background-color: ${palette.brand.purple500}; }
+  `
+);
 const Curtain = styled.div<{ $open: boolean }>`
   bottom: 0;
   left: 0;
@@ -72,7 +85,8 @@ const CurtainTile = styled.span<{
   $top: number;
   $width: number;
 }>`
-  background-color: ${({ $tone }) => TONES[$tone] ?? palette.brand.purple500};
+  /* The curtain's own colour, so a tile that never animates is still part of a flat background. */
+  background-color: ${palette.brand.purple500};
   display: block;
   /* The extra pixel closes the sub-pixel seams that would otherwise let the page show through. */
   height: calc(${({ $height }) => $height}% + 1px);
@@ -86,16 +100,20 @@ const CurtainTile = styled.span<{
   position: absolute;
   top: ${({ $top }) => $top}%;
   width: calc(${({ $width }) => $width}% + 1px);
-  ${({ $delayMs, $open, $prevOpen }) => {
+  ${({ $delayMs, $open, $prevOpen, $tone }) => {
     if ($prevOpen === undefined || $prevOpen === $open) {
       return '';
     }
 
     // `both`, so the start state is held through the delay and the end state after it. Opening, the curtain
-    // goes up first; closing, it waits for the menu to fade before coming apart.
+    // goes up first and each tile's shade resolves straight after it lands — visible while the curtain is
+    // still assembling, gone by the time the menu fades in. Closing, it waits for the menu to fade before
+    // coming apart.
     return $open
       ? css`
-          animation: ${TILE_MS}ms steps(1) ${$delayMs}ms both ${tileInAnimation};
+          animation:
+            ${TILE_MS}ms steps(1) ${$delayMs}ms both ${tileInAnimation},
+            ${TONE_MS}ms steps(1) ${$delayMs + TILE_MS}ms both ${TONE_ANIMATIONS[$tone] ?? TONE_ANIMATIONS[1]};
         `
       : css`
           animation: ${TILE_MS}ms steps(1) ${CONTENT_MS + $delayMs}ms both ${tileOutAnimation};
