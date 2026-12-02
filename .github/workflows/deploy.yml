@@ -1,24 +1,45 @@
-name: Deployment
+name: 'Deploy'
+
 on:
   push:
     branches:
-      - master
+      - main
+
+concurrency:
+  cancel-in-progress: false
+  group: pages
+
 jobs:
-  deploy:
+  build:
+    name: 'Build'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
-
-      - name: Build
-        run: |
-          yarn install
-          yarn build
-
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@releases/v3
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🏗️ Build'
+        run: pnpm build
+        env:
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_LOG_LEVEL: ${{ vars.VITE_LOG_LEVEL }}
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
+      - name: '📤 Upload artifact'
+        uses: actions/upload-pages-artifact@v3
         with:
-          BRANCH: gh-pages
-          CLEAN: true
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FOLDER: dist
+          path: ./dist
+
+  deploy:
+    name: 'Deploy'
+    needs: [build]
+    permissions:
+      pages: write # to deploy to pages
+      id-token: write # to verify the deployment originates from an appropriate source
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🚀 Deploy'
+        id: deployment
+        uses: actions/deploy-pages@v4

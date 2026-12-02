@@ -1,0 +1,68 @@
+[
+  {
+    "description": "Full-stack delivery of the thing your business actually runs on. We take a product from the first commit to something your users can log into, with the tests, the pipeline and the documentation that make it somebody else's to maintain afterwards.",
+    "id": "application-development",
+    "outcomes": [
+      "Greenfield web and mobile applications",
+      "APIs, integrations and back-office tooling",
+      "Taking over a build that has stalled"
+    ],
+    "summary": "The product your business runs on, built end to end.",
+    "title": "Application development"
+  },
+  {
+    "description": "Marketing sites, documentation and landing pages that load fast, read well and do not need a developer every time a price changes. Built on static hosting where that is enough, so the running cost stays close to nothing.",
+    "id": "website-build",
+    "outcomes": [
+      "Marketing and brochure sites",
+      "Content and documentation platforms",
+      "Accessibility and performance work on an existing site"
+    ],
+    "summary": "Fast, accessible sites that are cheap to run.",
+    "title": "Website build"
+  },
+  {
+    "description": "Designing products where the model is a working part rather than a bolt-on: retrieval over your own documents, assistants that cite their sources, agent workflows scoped tightly enough to trust, and an evaluation harness so you can tell when a change made things worse.",
+    "id": "ai-native-build",
+    "outcomes": [
+      "Retrieval-augmented generation over private data",
+      "Agent and tool-use workflows",
+      "Evaluation harnesses and guardrails"
+    ],
+    "summary": "Products designed around a model, not decorated with one.",
+    "title": "AI-native product design and build"
+  },
+  {
+    "description": "Vibe coding is genuinely the fastest way to find out whether an idea has legs, and anyone who sneers at it has forgotten how long the old way took. It is just less interested in your auth flow, your database migrations and next month's hosting bill. We keep what the model got right, put the unglamorous scaffolding underneath it, and hand you back something you can change on a Friday.",
+    "id": "de-vibing",
+    "outcomes": [
+      "Security, auth and data-integrity review",
+      "Tests, types and a deployment pipeline",
+      "A refactor plan you can read, and a cost you can predict"
+    ],
+    "summary": "Your prototype got you here. We make it survive users.",
+    "title": "De-vibing AI-built software"
+  },
+  {
+    "description": "Infrastructure described in code rather than remembered by one person. Repeatable environments, sane pipelines, and a deployment story that does not involve anybody holding their breath on a Friday afternoon.",
+    "id": "cloud-and-platform",
+    "outcomes": [
+      "Terraform-managed infrastructure",
+      "CI/CD pipelines and release automation",
+      "Self-hosting and cost-reduction migrations"
+    ],
+    "summary": "Environments you can rebuild from an empty account.",
+    "title": "Cloud and platform engineering"
+  },
+  {
+    "description": "A second pair of eyes on the decisions that are expensive to reverse. Architecture reviews before you commit, technical due diligence before you buy, and an honest answer about whether the thing you are about to build is worth building.",
+    "id": "technical-due-diligence",
+    "outcomes": [
+      "Architecture and code reviews",
+      "Technical due diligence for investors and acquirers",
+      "Build-versus-buy assessments"
+    ],
+    "summary": "Honest answers before the expensive decision.",
+    "title": "Technical consulting and due diligence"
+  }
+]

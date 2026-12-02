@@ -1,0 +1,65 @@
+name: 'Pull Request Checks'
+
+on:
+  pull_request:
+
+jobs:
+  ##
+  # format
+  ##
+
+  format:
+    name: 'Format'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🎨 Check formatting'
+        run: pnpm format:check
+
+  ##
+  # lint
+  ##
+
+  lint:
+    name: 'Lint'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '👕 Lint'
+        run: pnpm lint
+
+  ##
+  # typechecks
+  ##
+
+  typecheck:
+    name: 'Typecheck'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🔍 Check types'
+        run: pnpm typecheck
+
+  ##
+  # tests
+  ##
+
+  test:
+    name: 'Tests: Functional'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🧪 Test'
+        run: pnpm test

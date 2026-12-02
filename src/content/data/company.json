@@ -1,0 +1,19 @@
+{
+  "availability": "Taking on new work from Q1 2027",
+  "email": "kieran@element43.xyz",
+  "headline": "Software that works after the demo.",
+  "intro": [
+    "Element 43 is a software consultancy. We design, build and ship web platforms, cloud infrastructure and AI-native products for teams who would rather have engineers who finish things than a department that produces slide decks.",
+    "We are deliberately small. Every engagement is run by the person writing the code, which means no account managers, no handover between the people who scoped it and the people who build it, and no discovery phase that outlives the budget.",
+    "Most of our work is for founders and small product teams: the first version of something, the rescue of something half-built, or the awkward AI-shaped problem everyone is suddenly expected to have an answer for."
+  ],
+  "legalName": "Element 43 Consulting Limited",
+  "location": "United Kingdom \u2014 remote, occasionally on-site",
+  "name": "Element 43",
+  "registration": "Registered in England & Wales",
+  "social": {
+    "gitHub": "https://github.com/element-43",
+    "linkedIn": "https://www.linkedin.com/company/element-43-consulting-limited"
+  },
+  "tagline": "Independent software engineering, cloud and AI consultancy."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "avatar": "avatars/kieran_oneill.jpg",
+    "bio": [
+      "Kieran founded Element 43 and writes a lot of what it ships. He has spent his career on the awkward end of product engineering: the first version, the rescue, and the system nobody wants to touch.",
+      "He works across the whole stack, which in practice means he will build the interface, the API behind it and the pipeline that deploys both."
+    ],
+    "focus": "Implementing fine-tuned, self-hosted models that use RAG to excel within a contained domain.",
+    "freeTime": "Kieran is a big gamer and a climber.",
+    "id": "kieran-oneill",
+    "name": "Kieran O'Neill",
+    "preferredOs": "Linux",
+    "role": "Founder and Principal Engineer",
+    "skills": [
+      {
+        "id": "languages",
+        "items": ["TypeScript", "JavaScript", "Go", "Python", "SQL"],
+        "title": "Languages"
+      },
+      {
+        "id": "front-end",
+        "items": ["React", "Next.js", "Vite"],
+        "title": "Frontend"
+      },
+      {
+        "id": "back-end",
+        "items": ["Node.js", "NestJS", "REST", "GraphQL"],
+        "title": "Backend"
+      },
+      {
+        "id": "data",
+        "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Chroma", "Qdrant"],
+        "title": "Data"
+      },
+      {
+        "id": "ai",
+        "items": [
+          "Retrieval-augmented generation",
+          "Vector search",
+          "Agent and tool use",
+          "Prompt evaluation",
+          "Self-hosted models",
+          "Model fine-tuning"
+        ],
+        "title": "AI and ML"
+      },
+      {
+        "id": "infrastructure",
+        "items": ["Terraform", "Docker", "AWS", "GCP", "DigitalOcean"],
+        "title": "Infrastructure"
+      }
+    ],
+    "social": {
+      "gitHub": "https://github.com/kieranroneill",
+      "linkedIn": "https://www.linkedin.com/in/kieranroneill"
+    }
+  }
+]

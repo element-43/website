@@ -1,0 +1,23 @@
+[
+  {
+    "bestFor": "Teams who are not yet sure what they are building.",
+    "description": "A short, fixed-price piece of work that ends in a written recommendation: what to build, what it will cost, what to avoid, and a prototype where one earns its keep.",
+    "duration": "1–2 weeks",
+    "id": "discovery",
+    "title": "Discovery"
+  },
+  {
+    "bestFor": "A defined piece of software that needs to exist.",
+    "description": "Scoped delivery with a fixed outcome. We build it, test it, document it and hand it over — including the deployment pipeline, so you are not left with a repository and good wishes.",
+    "duration": "4–12 weeks",
+    "id": "delivery",
+    "title": "Project delivery"
+  },
+  {
+    "bestFor": "Teams who need senior engineering, but not a full-time hire.",
+    "description": "A recurring block of days each month. Code review, architecture decisions, pairing with your engineers, and picking up the work that keeps slipping off the end of the sprint.",
+    "duration": "Monthly, rolling",
+    "id": "retainer",
+    "title": "Fractional lead"
+  }
+]
