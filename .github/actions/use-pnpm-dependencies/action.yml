@@ -23,5 +23,5 @@ runs:
     - name: '📦 Install'
       env:
         HUSKY: '0' # disable husky
-      run: pnpm install
+      run: pnpm ci
       shell: bash

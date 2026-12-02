@@ -1,8 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { loadEnv } from 'vite';
-import { defineConfig } from 'vitest/config';
+import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -27,6 +26,21 @@ export default defineConfig(({ mode }) => {
         },
         name: 'spa-404-fallback',
       },
+      {
+        // Resolves the placeholders in index.html before Vite does, so an empty value still yields a title.
+        name: 'html-env-fallbacks',
+        transformIndexHtml: {
+          handler: (html: string) =>
+            html
+              .replaceAll(
+                '%VITE_DESCRIPTION%',
+                env.VITE_DESCRIPTION ||
+                  'Element 43 Consulting Limited \u2014 independent software engineering, cloud and AI consultancy.'
+              )
+              .replaceAll('%VITE_TITLE%', env.VITE_TITLE || 'Element 43'),
+          order: 'pre' as const,
+        },
+      },
       react({
         babel: {
           plugins: [['babel-plugin-styled-components', { displayName: mode !== 'production' }]],
@@ -42,19 +56,6 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: Number(env.PORT ?? 8080),
       strictPort: false,
-    },
-    test: {
-      coverage: {
-        exclude: ['src/**/index.ts', 'src/**/types/**', 'src/main.ts'],
-        include: ['src/**/*.{ts,tsx}'],
-        provider: 'v8',
-        reporter: ['text', 'lcov'],
-      },
-      css: false,
-      environment: 'jsdom',
-      globals: true,
-      include: ['src/**/*.test.{ts,tsx}', 'test/**/*.{ts,tsx}'],
-      setupFiles: ['./vitest.setup.ts'],
     },
   };
 });

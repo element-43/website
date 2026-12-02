@@ -4,5 +4,7 @@ function quote(filename) {
 
 export default {
   // format javascript related files
-  '**/*.{cjs,js,jsx,json,mjs,ts,tsx}': (filenames) => [`prettier --write ${filenames.map(quote).join(' ')}`],
+  '**/*.{cjs,js,jsx,json,md,mjs,ts,tsx,yaml,yml}': (filenames) => [
+    `prettier --write ${filenames.map(quote).join(' ')}`,
+  ],
 };

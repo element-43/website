@@ -7,8 +7,7 @@ import Header from '@/platform/components/Header';
 import MobileHeader from '@/platform/components/MobileHeader';
 
 // constants
-import { SITE_NAME } from '@/platform/constants';
-import { PROFILE } from '@/content/constants';
+import { SITE_DESCRIPTION, SITE_NAME } from '@/platform/constants';
 
 // defaults
 import { breakpoints, media, palette } from '@/platform/defaults';
@@ -51,7 +50,7 @@ const Wrapper = styled.div`
 /**
  * The frame every page sits in: the right header for the viewport, the document metadata, and the footer.
  */
-const Page: FC<Props> = ({ children, description = PROFILE.tagline, title }) => {
+const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, title }) => {
   const isTabletAndUp = useMediaQuery(`(min-width: ${breakpoints.tablet + 1}px)`);
   const documentTitle = title === SITE_NAME ? SITE_NAME : `${SITE_NAME} - ${title}`;
 

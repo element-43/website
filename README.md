@@ -33,17 +33,18 @@ pnpm install
 
 ### 2. Setting the environment variables
 
-Copy `.env.example` into a `.env` file:
+The committed `.env.development` file holds the defaults for the dev server, so nothing is needed to run
+locally. `.env.example` documents what each variable is for; override any of them with a `.env` file, which is
+not committed. Production builds take their values from the environment, falling back to the defaults in
+`vite.config.ts`.
 
-```shell
-cp -n .env.example .env
-```
-
-| Variable         | Default | Description                                                                                 |
-| ---------------- | ------- | ------------------------------------------------------------------------------------------- |
-| `PORT`           | `8080`  | The port the dev server listens on.                                                         |
-| `VITE_BASE_URL`  | `/`     | The base path the site is served from. Use `/<repo-name>/` for a GitHub Pages project site. |
-| `VITE_LOG_LEVEL` | `error` | One of `debug`, `info`, `warn`, `error` or `silent`.                                        |
+| Variable           | Description                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `PORT`             | The port the dev server listens on.                                                         |
+| `VITE_BASE_URL`    | The base path the site is served from. Use `/<repo-name>/` for a GitHub Pages project site. |
+| `VITE_DESCRIPTION` | The meta description, used in the HTML shell and as each page's default.                    |
+| `VITE_LOG_LEVEL`   | One of `debug`, `info`, `warn`, `error` or `silent`.                                        |
+| `VITE_TITLE`       | The site name, used in the HTML shell and in every page title.                              |
 
 ### 3. Running locally
 
@@ -55,19 +56,19 @@ Then open `http://localhost:8080`.
 
 ## Scripts
 
-| Script               | Description                                               |
-| -------------------- | --------------------------------------------------------- |
-| `pnpm build`         | Type-checks, then builds the production bundle to `dist`. |
-| `pnpm dev`           | Starts the dev server.                                    |
-| `pnpm lint`          | Lints with ESLint.                                        |
-| `pnpm lint:fix`      | Lints and applies the fixable rules.                      |
-| `pnpm prettier`      | Checks formatting.                                        |
-| `pnpm prettier:fix`  | Rewrites files with Prettier.                             |
-| `pnpm preview`       | Serves the built bundle.                                  |
-| `pnpm test`          | Runs the test suite once.                                 |
-| `pnpm test:coverage` | Runs the suite with coverage.                             |
-| `pnpm test:watch`    | Runs the suite in watch mode.                             |
-| `pnpm types:check`   | Type-checks without emitting.                             |
+| Script               | Description                                                            |
+| -------------------- | ---------------------------------------------------------------------- |
+| `pnpm check`         | Runs the formatting check, the linter, the type checker and the tests. |
+| `pnpm build`         | Builds the production bundle to `dist`.                                |
+| `pnpm dev`           | Starts the dev server.                                                 |
+| `pnpm format`        | Rewrites files with Prettier.                                          |
+| `pnpm format:check`  | Checks formatting without writing.                                     |
+| `pnpm lint`          | Lints with ESLint.                                                     |
+| `pnpm preview`       | Serves the built bundle.                                               |
+| `pnpm test`          | Runs the test suite once.                                              |
+| `pnpm test:coverage` | Runs the suite with coverage.                                          |
+| `pnpm test:watch`    | Runs the suite in watch mode.                                          |
+| `pnpm typecheck`     | Type-checks without emitting.                                          |
 
 ## Content
 
@@ -99,12 +100,15 @@ src/
 │   ├── slices/
 │   ├── types/
 │   └── utilities/
-├── platform/          cross-cutting code: the design system, the store, routing and the app containers
-├── test-utilities/    helpers shared by the test suite
-└── types/             the store's public types
+└── platform/          cross-cutting code: the design system, the store, routing and the app containers
+
+test/
+├── setup.ts           registers the jest-dom matchers and stubs `matchMedia`
+└── utilities/         helpers shared by the test suite, imported as `@@test/utilities`
 ```
 
-The conventions each unit follows are in [AGENTS.md](AGENTS.md).
+The conventions each unit follows are in [AGENTS.md](AGENTS.md); the commit and pull request process is in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Deployment
 
@@ -113,8 +117,13 @@ Pushing to `main` runs the `Deployment` workflow, which builds the site and publ
 The site is a single-page app, so the build also writes `dist/404.html` — GitHub Pages serves it for unknown
 paths, which is what makes a deep link such as `/portfolio` resolve on a cold load.
 
-If the site is ever served from a project sub-path rather than a custom domain, set the `VITE_BASE_URL`
-repository variable to `/<repo-name>/`.
+`Deploy` passes `VITE_TITLE`, `VITE_DESCRIPTION` and `VITE_LOG_LEVEL` from GitHub repository variables. Set
+them under _Settings → Secrets and variables → Actions → Variables_. An unset variable arrives as an empty
+string, so the `html-env-fallbacks` plugin in `vite.config.ts` supplies the title and description instead of
+letting the deployed page ship blank ones.
+
+If the site is ever served from a project sub-path rather than a custom domain, set `VITE_BASE_URL` to
+`/<repo-name>/`.
 
 ## Easter eggs
 

@@ -6,7 +6,7 @@
   "description": "Website for Element 43 Consulting Limited.",
   "author": {
     "name": "Kieran O'Neill",
-    "email": "kieran.oneill@element43.xyz",
+    "email": "kieran@element43.xyz",
     "url": "https://element43.xyz"
   },
   "repository": {
@@ -21,10 +21,12 @@
   },
   "scripts": {
     "build": "vite build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "dev": "vite",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
     "prepare": "husky || true",
-    "format": "prettier --write .",
     "preview": "vite preview",
     "start": "vite",
     "test": "vitest run",

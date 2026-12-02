@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 // test utilities
-import { createTestLogger } from '@testutilities';
+import { createTestLogger } from '@test/utilities';
 
 // types
 import type { Store } from '@/platform/types';

@@ -3,7 +3,8 @@
 ## About This Project
 
 The portfolio site for **Element 43 Consulting Limited** — the independent software engineering, cloud and AI
-consultancy. It is a static single-page app deployed to GitHub Pages at [element43.xyz](https://element43.xyz).
+consultancy run by Kieran O'Neill. It is a static single-page app deployed to GitHub Pages at
+[element43.xyz](https://element43.xyz).
 
 The design is deliberately retro: a VT323 pixel typeface, a purple-and-green palette, hard edges and offset
 shadows. Keep that voice. Some of it is load-bearing fun — there is a terminal behind the backtick key, a
@@ -13,17 +14,19 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 
 ### Stack
 
-| Concern         | Choice                                |
-| --------------- | ------------------------------------- |
-| Package manager | pnpm                                  |
-| Build           | Vite                                  |
-| Language        | TypeScript, strict                    |
-| UI              | React 19                              |
-| Styling         | styled-components                     |
-| State           | zustand, slices pattern               |
-| Routing         | React Router, declarative mode        |
-| Testing         | Vitest with Testing Library, in jsdom |
-| Lint and format | ESLint, flat config, with Prettier    |
+| Concern         | Choice                                         |
+| --------------- | ---------------------------------------------- |
+| Package manager | pnpm                                           |
+| Build           | Vite                                           |
+| Language        | TypeScript, strict                             |
+| UI              | React 19                                       |
+| Styling         | styled-components                              |
+| State           | zustand, slices pattern                        |
+| Routing         | React Router, declarative mode                 |
+| Testing         | Vitest with Testing Library, in jsdom          |
+| Lint and format | ESLint, flat config, type-aware, with Prettier |
+| Commits         | commitlint, conventional commits               |
+| Releases        | semantic-release, from the commits on `main`   |
 
 ### Non-goals
 
@@ -56,6 +59,9 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 │   │   ├── utilities/
 │   │   └── ...
 │   └── ...
+├── test/
+│   ├── setup.ts
+│   └── utilities/
 └── ...
 ```
 
@@ -65,22 +71,34 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 - Anything two features need moves to `platform/`, or to `content/` when it is site copy.
 - `platform/` may not import from a feature. The one exception is the composition root — `platform/containers/App`
   wires the routes together, and `platform/utilities/createAppStore` composes the slices.
-- Import with the `@/` alias, which points at `src/`. Relative imports stay inside a single unit.
+- Nothing in `src/` imports from `test/`.
+
+### Path aliases
+
+Two, declared in `tsconfig.json` and mirrored in `vite.config.ts` and `vitest.config.ts`. Relative imports stay
+inside a single unit; anything crossing a unit boundary uses an alias.
+
+| Alias     | Resolves to |
+| --------- | ----------- |
+| `@/*`     | `src/*`     |
+| `@test/*` | `test/*`    |
+
+A Vite alias key matches the key itself, or the key followed by `/`. Write the key without a trailing slash —
+`'@'`, not `'@/'` — or it silently matches nothing and the build fails to resolve every import.
 
 ## Key Directories
 
-| Directory             | Holds                                                                           |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `src/about/`          | The about page, plus its engagement and skill components.                       |
-| `src/contact/`        | The contact page.                                                               |
-| `src/content/`        | Every piece of site copy, as typed JSON. The only source of words in the build. |
-| `src/easter-eggs/`    | The terminal, the Konami code, the barrel roll and the Asteroids game.          |
-| `src/home/`           | The home page, its hero and its service cards.                                  |
-| `src/not-found/`      | The "game over" page, served for any unknown route.                             |
-| `src/platform/`       | The design system, the store, the theme tokens, routing and the app containers. |
-| `src/portfolio/`      | The portfolio page and its project card.                                        |
-| `src/types/store/`    | `State`, `StateCreator`, `SliceOptions` and `Store`.                            |
-| `test/utilities/` | `renderWithProviders` and friends. Never imported by application code.          |
+| Directory          | Holds                                                                           |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `src/about/`       | The about page, plus its engagement and skill components.                       |
+| `src/contact/`     | The contact page.                                                               |
+| `src/content/`     | Every piece of site copy, as typed JSON. The only source of words in the build. |
+| `src/easter-eggs/` | The terminal, the Konami code, the barrel roll and the Asteroids game.          |
+| `src/home/`        | The home page, its hero and its service cards.                                  |
+| `src/not-found/`   | The "game over" page, served for any unknown route.                             |
+| `src/platform/`    | The design system, the store, the theme tokens, routing and the app containers. |
+| `src/portfolio/`   | The portfolio page and its project card.                                        |
+| `test/`            | The Vitest setup file and the helpers shared by the suite.                      |
 
 ### Inside `src/content/`
 
@@ -90,39 +108,26 @@ site's words should never mean touching a component.
 
 ### Inside `src/platform/`
 
-| Directory     | Holds                                                                       |
-| ------------- | --------------------------------------------------------------------------- |
-| `components/` | The design system, including `components/icons/`.                           |
-| `constants/`  | Values that do not change at runtime, such as the menu.                     |
-| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`. |
-| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.              |
-| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                             |
-| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                 |
-| `providers/`  | `StoreProvider` and its context.                                            |
-| `slices/`     | The application and layout slices.                                          |
-| `types/`      | Types more than one platform unit needs.                                    |
-| `utilities/`  | Pure functions, including `createAppStore` and `createLogger`.              |
+| Directory     | Holds                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `components/` | The design system, including `components/icons/`.                                         |
+| `constants/`  | Values fixed at build time: the menu, and the site name and description from the env.     |
+| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.               |
+| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                            |
+| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                                           |
+| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                               |
+| `providers/`  | `StoreProvider` and its context.                                                          |
+| `slices/`     | The application and layout slices.                                                        |
+| `types/`      | Shared types, including the store's: `State`, `StateCreator`, `SliceOptions` and `Store`. |
+| `utilities/`  | Pure functions, including `createAppStore` and `createLogger`.                            |
+
+### Inside `test/`
+
+`setup.ts` registers the jest-dom matchers and stubs `matchMedia`, which jsdom does not implement.
+`utilities/` holds `renderWithProviders` and `createTestLogger`, imported as `@test/utilities`. Tests
+themselves stay next to the code they cover, in `src/`.
 
 ## Standards
-
-### Markdown
-
-- *DO NOT* add manual wraps to markdown files.
-- All files *MUST* have a table of contents (excluding [`AGENTS.md`](./AGENTS.md)) after a title and, if included, the description:
-```markdown
----
-
-### Table of contents
-
-- [1. Overview](#-1-overview)
-  - [1.1. Architecture](#11-architecture)
-```
-- All headings *MUST* use numbering (excluding [`AGENTS.md`](./AGENTS.md)): `## 1. ...`, `### 1.1. ...`, `#### 1.1.1. ....`.
-  - After the fourth level, avoid using numbering.
-- Lean into appropriate emojis for second level headings (excluding [`AGENTS.md`](./AGENTS.md)).
-```markdown
-## 🔭 1. Overview
-```
 
 ### TypeScript
 
@@ -143,8 +148,8 @@ portfolio/components/Button/
 
 - Barrels contain re-exports only, never logic.
 - Types live in the unit's `types/` directory, one per file, and are named `Props`, `HeaderProps`, `UseXState`,
-  and so on. Never declare an `interface` or `type` inside an implementation file (ESLint enforces this; `app/`
-  is exempt).
+  and so on. Never declare an `interface` or `type` inside an implementation file; ESLint enforces this, and
+  exempts anything under a `types/` directory and any `.d.ts` file.
 - Sub-directories a unit may have: `types/`, `components/` (sub-components, e.g. compound `Card.Header`, typed
   with `Component<Props>`), `utilities/`, `hooks/`, `actions/`. Nothing else goes in a unit. If two units need
   something, move it to a shared directory.
@@ -160,6 +165,21 @@ portfolio/components/Button/
 - Name things in full: `createAsteroidBelt`, not `mkBelt`.
 - Constants are `SCREAMING_SNAKE_CASE`; grouped default objects are `PascalCase` files exported as
   `SCREAMING_SNAKE_CASE` (see `platform/constants`).
+
+#### Linting
+
+`eslint.config.mjs` applies the type-aware rules (`recommendedTypeChecked`) and `eslint-plugin-react-hooks` to
+`src/` and `test/` only, since those are the directories `tsconfig.json` covers; the root config files get the
+untyped rules. On top of the recommended sets it enforces:
+
+| Rule                                         | Enforces                                                       |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| `no-restricted-syntax`                       | No `interface` or `type` declared in an implementation file.   |
+| `@typescript-eslint/consistent-type-imports` | Type-only imports use `import type`.                           |
+| `sort-imports`                               | Members within an import are sorted. Declaration order is not. |
+| `@typescript-eslint/no-unused-vars`          | Unused values, `_`-prefixed arguments excepted.                |
+
+Tests may use non-null assertions and declare types inline; nothing else may.
 
 ### State
 
@@ -182,15 +202,24 @@ portfolio/components/Button/
 ### Testing
 
 - Vitest with Testing Library. Query by role and accessible name; `data-testid` is a last resort.
-- Render through `renderWithProviders`, which supplies the store and a `MemoryRouter`.
+- Render through `renderWithProviders` from `@test/utilities`, which supplies the store and a `MemoryRouter`.
 - Test behaviour, not implementation: what the page shows, what a command does, what the store ends up holding.
 - No snapshots. They passed by existing rather than by asserting anything.
+- `vitest.config.ts` is built from `vite.config.ts` with `mergeConfig`, so the alias, the `define`d globals and
+  the React plugin cannot drift from the ones the app is built with. Add test-only settings to the override
+  object, never by duplicating what Vite already declares.
+
+### Commits
+
+Conventional commits, enforced by commitlint on the message and on the pull request title. semantic-release
+reads them to decide the next version, so the type is what ships a release. The full guide, including the
+branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Engineering Rules
 
 - Strict TypeScript. No `any`, no non-null assertions outside tests, no `@ts-expect-error` without a comment
   explaining what is being worked around.
-- `pnpm typecheck`, `pnpm lint`, `pnpm format` and `pnpm test` must all pass before a change is done.
+- `pnpm check` must pass before a change is done. It runs the same four checks CI does.
 - Add a dependency only when the alternative is materially worse. `useMediaQuery` replaced `react-responsive`
   in twenty lines; prefer that trade.
 - Comments explain _why_. The code already says what.
@@ -211,19 +240,20 @@ portfolio/components/Button/
 
 ## Commands
 
-| Command              | Does                                           |
-| -------------------- | ---------------------------------------------- |
-| `pnpm install`       | Installs dependencies.                         |
-| `pnpm dev`           | Starts the dev server on `PORT`, default 8080. |
-| `pnpm build`         | Type-checks, then builds to `dist`.            |
-| `pnpm preview`       | Serves the built bundle.                       |
-| `pnpm lint`          | ESLint.                                        |
-| `pnpm lint:fix`      | ESLint, with fixes applied.                    |
-| `pnpm format`  | Rewrites files with Prettier.                  |
-| `pnpm test`          | Runs the suite once.                           |
-| `pnpm test:watch`    | Runs the suite in watch mode.                  |
-| `pnpm test:coverage` | Runs the suite with coverage.                  |
-| `pnpm typecheck`   | Type-checks without emitting.                  |
+| Command              | Does                                                                   |
+| -------------------- | ---------------------------------------------------------------------- |
+| `pnpm install`       | Installs dependencies.                                                 |
+| `pnpm dev`           | Starts the dev server on `PORT`, default 8080.                         |
+| `pnpm build`         | Builds to `dist`. Does not type-check; `pnpm check` does.              |
+| `pnpm preview`       | Serves the built bundle.                                               |
+| `pnpm check`         | Formatting check, lint, type check and tests. Run this before pushing. |
+| `pnpm format`        | Rewrites files with Prettier.                                          |
+| `pnpm format:check`  | Checks formatting without writing.                                     |
+| `pnpm lint`          | ESLint.                                                                |
+| `pnpm typecheck`     | Type-checks without emitting.                                          |
+| `pnpm test`          | Runs the suite once.                                                   |
+| `pnpm test:watch`    | Runs the suite in watch mode.                                          |
+| `pnpm test:coverage` | Runs the suite with coverage.                                          |
 
 ## Notes
 
@@ -233,5 +263,11 @@ portfolio/components/Button/
 - Adding a page means: a feature directory with `pages/<Name>/`, a member of `AppRouteEnum`, a `<Route>` in
   `platform/containers/App`, and an entry in `platform/constants/MenuItems.ts` if it belongs in the navigation.
   The terminal picks up menu routes automatically.
+- Environment variables are documented in `.env.example`. `.env.development` is committed and holds the dev
+  defaults; a local `.env` overrides it and is not. `index.html` carries `%VITE_TITLE%` and `%VITE_DESCRIPTION%`
+  placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.
+  Production builds get them from the `Deploy` workflow; because an unset GitHub variable arrives as an empty
+  string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
 - The site is a single-page app on GitHub Pages. `dist/404.html` is a copy of `index.html`, which is what makes
   deep links work on a cold load. Do not remove the `spa-404-fallback` plugin from `vite.config.ts`.
+- `main` is the default branch. `Deploy` and `Release` both run on a push to it.

@@ -1,15 +1,9 @@
-name: Deployment
+name: 'Deploy'
 
 on:
   push:
     branches:
-      - master
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  id-token: write
-  pages: write
+      - main
 
 concurrency:
   cancel-in-progress: false
@@ -17,46 +11,35 @@ concurrency:
 
 jobs:
   build:
+    name: 'Build'
     runs-on: ubuntu-latest
-
     steps:
-      - name: 🛎 Checkout
+      - name: '🛎 Checkout'
         uses: actions/checkout@v4
-
-      - name: 📦 Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: 🏗 Setup node
-        uses: actions/setup-node@v4
-        with:
-          cache: pnpm
-          node-version: 22
-
-      - name: ⚙️ Configure pages
-        uses: actions/configure-pages@v5
-
-      - name: 📥 Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: 🏗 Build
-        env:
-          # Set this to "/<repo-name>/" if the site is served from a GitHub Pages project sub-path.
-          VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/' }}
+      - name: '🔧 Setup'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🏗️ Build'
         run: pnpm build
-
-      - name: 📤 Upload artifact
+        env:
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_LOG_LEVEL: ${{ vars.VITE_LOG_LEVEL }}
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
+      - name: '📤 Upload artifact'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./dist
 
   deploy:
+    name: 'Deploy'
+    needs: [build]
+    permissions:
+      pages: write # to deploy to pages
+      id-token: write # to verify the deployment originates from an appropriate source
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
     runs-on: ubuntu-latest
-
     steps:
-      - name: 🚀 Deploy to GitHub Pages
+      - name: '🚀 Deploy'
         id: deployment
         uses: actions/deploy-pages@v4

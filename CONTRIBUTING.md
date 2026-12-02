@@ -6,7 +6,7 @@
 pnpm check
 ```
 
-This runs lint, typecheck, format, the structure and docs checks, and the tests. CI runs the same checks. Read [AGENTS.md](AGENTS.md) for the project structure and code conventions; it applies to people as much as to AI agents.
+This runs the formatting check, the linter, the type checker and the tests — the same four checks CI runs on a pull request. Read [AGENTS.md](AGENTS.md) for the project structure and code conventions; it applies to people as much as to AI agents.
 
 ## 2. Commit messages
 

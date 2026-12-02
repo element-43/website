@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import Terminal from './Terminal';
 
 // test utilities
-import { renderWithProviders } from '@testutilities';
+import { renderWithProviders } from '@test/utilities';
 
 describe('<Terminal />', () => {
   it('should open on the backtick key', async () => {
