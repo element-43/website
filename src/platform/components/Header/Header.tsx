@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router';
 import styled from 'styled-components';
 
 // components
-import { BannerLogoIcon } from '@/platform/components/icons';
+import { BannerLogoIcon } from '@/platform/icons';
 import SocialLinks from '@/platform/components/SocialLinks';
 
 // constants
@@ -56,7 +56,10 @@ const Navigation = styled.nav`
   width: fit-content;
 `;
 const Aside = styled.div`
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  gap: 1rem;
   padding: 1rem 0 0;
 `;
 const Hint = styled.small`

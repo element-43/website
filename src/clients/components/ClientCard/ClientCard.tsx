@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 // components
 import Card from '@/platform/components/Card';
-import { ExternalLinkIcon } from '@/platform/components/icons';
+import { ExternalLinkIcon } from '@/platform/icons';
 import Paragraph from '@/platform/components/Paragraph';
 import Title from '@/platform/components/Title';
 

@@ -2,7 +2,7 @@ import { type FC } from 'react';
 import styled from 'styled-components';
 
 // components
-import { GitHubIcon, LinkedInIcon } from '@/platform/components/icons';
+import { GitHubIcon, LinkedInIcon } from '@/platform/icons';
 import Paragraph from '@/platform/components/Paragraph';
 import Title from '@/platform/components/Title';
 import Avatar from '@/team/components/Avatar';

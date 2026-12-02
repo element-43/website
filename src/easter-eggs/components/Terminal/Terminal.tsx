@@ -20,7 +20,7 @@ import { usePrevious, useStore } from '@/platform/hooks';
 // utilities
 import { createCommands, resolveCommand } from './utilities';
 
-const PANEL_HEIGHT = '14rem';
+const PANEL_HEIGHT = '50%';
 
 const slideDownAnimation = keyframes`
   from { top: -${PANEL_HEIGHT}; }

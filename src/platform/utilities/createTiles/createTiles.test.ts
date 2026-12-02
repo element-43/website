@@ -11,9 +11,23 @@ describe('createTiles()', () => {
   it('should lay the tiles edge to edge across the whole area', () => {
     const tiles = createTiles(10);
 
-    expect(tiles[0]).toMatchObject({ left: 0, top: 0 });
+    expect(tiles[0]).toMatchObject({ height: 10, left: 0, top: 0, width: 10 });
     expect(tiles[9]).toMatchObject({ left: 90, top: 0 });
     expect(tiles[99]).toMatchObject({ left: 90, top: 90 });
+  });
+
+  it('should build a rectangular grid when given rows', () => {
+    const tiles = createTiles(4, 10);
+
+    expect(tiles).toHaveLength(40);
+    expect(tiles[0]).toMatchObject({ height: 10, width: 25 });
+    expect(tiles[39]).toMatchObject({ left: 75, top: 90 });
+  });
+
+  it('should honour a custom step', () => {
+    const delays = createTiles(4, 4, 20).map(({ delayMs }) => delayMs);
+
+    expect(Math.max(...delays)).toBe((16 - 1) * 20);
   });
 
   it('should give every tile a different moment to be picked away', () => {

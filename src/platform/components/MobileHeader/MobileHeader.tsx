@@ -1,9 +1,9 @@
-import { type FC, type MouseEvent } from 'react';
+import { type FC, type MouseEvent, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router';
 import styled, { css, keyframes } from 'styled-components';
 
 // components
-import { BannerLogoIcon, CrossIcon, MenuIcon } from '@/platform/components/icons';
+import { BannerLogoIcon, CrossIcon, MenuIcon } from '@/platform/icons';
 import IconButton from '@/platform/components/IconButton';
 import SocialLinks from '@/platform/components/SocialLinks';
 
@@ -17,21 +17,75 @@ import { palette } from '@/platform/defaults';
 // hooks
 import { usePrevious, useStore } from '@/platform/hooks';
 
+// utilities
+import { createTiles } from '@/platform/utilities';
+
+/** Roughly square tiles on a phone-shaped viewport. */
+const CURTAIN_COLUMNS = 8;
+const CURTAIN_ROWS = 16;
+const CURTAIN_STEP_MS = 3;
+const CURTAIN_MS = (CURTAIN_COLUMNS * CURTAIN_ROWS - 1) * CURTAIN_STEP_MS;
+const CONTENT_MS = 200;
+const TONES = [palette.brand.purple400, palette.brand.purple500, palette.brand.purple600];
+
 const fadeInAnimation = keyframes`
   from { opacity: 0; }
   to { opacity: 1; }
 `;
 const fadeOutAnimation = keyframes`
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+`;
+const tileInAnimation = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
+const tileOutAnimation = keyframes`
   from { opacity: 1; }
   to { opacity: 0; }
 `;
-const growInAnimation = keyframes`
-  from { height: 100%; left: 0; top: 0; width: 100%; }
-  to { height: 0; left: 50%; top: 50%; width: 0; }
+const Curtain = styled.div`
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 0;
 `;
-const growOutAnimation = keyframes`
-  from { height: 0; left: 50%; top: 50%; width: 0; }
-  to { height: 100%; left: 0; top: 0; width: 100%; }
+const CurtainTile = styled.span<{
+  $delayMs: number;
+  $height: number;
+  $left: number;
+  $open: boolean;
+  $prevOpen: boolean | undefined;
+  $tone: number;
+  $top: number;
+  $width: number;
+}>`
+  background-color: ${({ $tone }) => TONES[$tone] ?? palette.brand.purple500};
+  display: block;
+  /* The extra pixel closes the sub-pixel seams that would otherwise let the page show through. */
+  height: calc(${({ $height }) => $height}% + 1px);
+  left: ${({ $left }) => $left}%;
+  opacity: 0;
+  position: absolute;
+  top: ${({ $top }) => $top}%;
+  width: calc(${({ $width }) => $width}% + 1px);
+  ${({ $delayMs, $open, $prevOpen }) => {
+    if ($prevOpen === undefined || $prevOpen === $open) {
+      return '';
+    }
+
+    // Opening, the curtain goes up first. Closing, it waits for the menu to fade before coming apart.
+    return $open
+      ? css`
+          animation: 1ms steps(1) ${$delayMs}ms forwards ${tileInAnimation};
+        `
+      : css`
+          animation: 1ms steps(1) ${CONTENT_MS + $delayMs}ms forwards ${tileOutAnimation};
+          opacity: 1;
+        `;
+  }}
 `;
 const MenuContainer = styled.div<{ $open: boolean; $prevOpen: boolean | undefined }>`
   align-items: flex-end;
@@ -40,6 +94,7 @@ const MenuContainer = styled.div<{ $open: boolean; $prevOpen: boolean | undefine
   flex-direction: column;
   margin: 2rem 2rem 0;
   position: relative;
+  z-index: 1;
   ${({ $open, $prevOpen }) => {
     if ($prevOpen === undefined || $prevOpen === $open) {
       return '';
@@ -47,12 +102,12 @@ const MenuContainer = styled.div<{ $open: boolean; $prevOpen: boolean | undefine
 
     return $open
       ? css`
-          animation: 250ms 250ms forwards ${fadeInAnimation};
+          animation: ${CONTENT_MS}ms ${CURTAIN_MS}ms forwards ${fadeInAnimation};
           display: flex;
           opacity: 0;
         `
       : css`
-          animation: 250ms forwards ${fadeOutAnimation};
+          animation: ${CONTENT_MS}ms forwards ${fadeOutAnimation};
           display: flex;
           opacity: 1;
         `;
@@ -79,33 +134,16 @@ const Navigation = styled.nav`
   width: 100%;
 `;
 const Overlay = styled.div<{ $open: boolean; $prevOpen: boolean | undefined }>`
-  background-color: ${palette.brand.purple500};
+  bottom: 0;
   display: none;
+  left: 0;
+  /* Once closed the curtain is transparent but still covers the page, so it must stop catching clicks. */
+  pointer-events: ${({ $open }) => ($open ? 'auto' : 'none')};
   position: fixed;
+  right: 0;
+  top: 0;
   z-index: 9999;
-  ${({ $open, $prevOpen }) => {
-    if ($prevOpen === undefined || $prevOpen === $open) {
-      return '';
-    }
-
-    return $open
-      ? css`
-          animation: 250ms forwards ${growOutAnimation};
-          display: flex;
-          height: 0;
-          left: 50%;
-          top: 50%;
-          width: 0;
-        `
-      : css`
-          animation: 250ms 250ms forwards ${growInAnimation};
-          display: flex;
-          height: 100%;
-          left: 0;
-          top: 0;
-          width: 100%;
-        `;
-  }}
+  ${({ $open, $prevOpen }) => ($prevOpen === undefined || $prevOpen === $open ? '' : `display: flex;`)}
 `;
 const StyledSocialLinks = styled(SocialLinks)`
   align-items: flex-end;
@@ -126,6 +164,7 @@ const MobileHeader: FC = () => {
   const open = useStore((state) => state.menuOpen);
   const prevOpen = usePrevious<boolean | undefined>(open);
   const navigate = useNavigate();
+  const tiles = useMemo(() => createTiles(CURTAIN_COLUMNS, CURTAIN_ROWS, CURTAIN_STEP_MS), []);
   const handleMenuClick = (route: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
 
@@ -144,6 +183,21 @@ const MobileHeader: FC = () => {
         </IconButton>
       </MenuIconContainer>
       <Overlay $open={open} $prevOpen={prevOpen}>
+        <Curtain aria-hidden="true">
+          {tiles.map(({ delayMs, height, left, tone, top, width }, index) => (
+            <CurtainTile
+              $delayMs={delayMs}
+              $height={height}
+              $left={left}
+              $open={open}
+              $prevOpen={prevOpen}
+              $tone={tone}
+              $top={top}
+              $width={width}
+              key={`mobile-header__curtain-tile-${index}`}
+            />
+          ))}
+        </Curtain>
         <MenuContainer $open={open} $prevOpen={prevOpen}>
           <IconButton aria-label="Close menu" onClick={closeMenu} type="button">
             <CrossIcon color={palette.greyScale.white} hoverColor={palette.brand.green500} size="2.4rem" />

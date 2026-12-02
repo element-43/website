@@ -136,7 +136,8 @@ else is required.
 
 | Directory     | Holds                                                                                     |
 | ------------- | ----------------------------------------------------------------------------------------- |
-| `components/` | The design system, including `components/icons/`.                                         |
+| `components/` | The design system.                                                                        |
+| `icons/`      | One unit per icon, each a thin wrapper around `components/Svg`.                           |
 | `constants/`  | Values fixed at build time: the menu, and the site name and description from the env.     |
 | `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.               |
 | `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                            |
@@ -230,11 +231,15 @@ Tests may use non-null assertions and declare types inline; nothing else may.
 Motion here is pixel-art, not material. Timing functions are `steps(n)`; colour and opacity changes snap
 rather than fade. Nothing eases.
 
-| Effect           | Lives in                     | Does                                                               |
-| ---------------- | ---------------------------- | ------------------------------------------------------------------ |
-| Marching squares | `platform/components/Button` | Bars sweep across the button on `steps(8)`, led by a white tip.    |
-| Glyph fill       | `platform/components/Svg`    | Given `pixelColor`, a hover floods the icon from the centre out.   |
-| Pick-away reveal | `team/components/Avatar`     | Tiles covering a photo vanish one by one when the card scrolls in. |
+| Effect           | Lives in                           | Does                                                                       |
+| ---------------- | ---------------------------------- | -------------------------------------------------------------------------- |
+| Marching squares | `platform/components/Button`       | Bars sweep across the button on `steps(8)`, led by a white tip.            |
+| Glyph fill       | `platform/components/Svg`          | Given `pixelColor`, a hover floods the icon from the centre out.           |
+| Pick-away reveal | `team/components/Avatar`           | Tiles covering a photo vanish one by one when the card scrolls in.         |
+| Menu curtain     | `platform/components/MobileHeader` | Tiles assemble over the page to open the menu, and come apart to close it. |
+
+The last two share `platform/utilities/createTiles`, which builds a grid and gives each tile a deterministic
+shuffled delay. Reach for it before writing another one.
 
 Two rules these share, and any new effect must follow:
 
@@ -242,6 +247,9 @@ Two rules these share, and any new effect must follow:
   the whole reason `Svg` takes `path` as a prop rather than as a child — it needs it for the `clipPath` too.
 - **Delays are deterministic**, derived from a cell's position or a fixed hash, never `Math.random`. A render
   must not reshuffle an animation, and a test must be able to assert the order.
+- **A full-screen cover must stop catching clicks when it is closed.** The menu curtain still spans the
+  viewport once its tiles are transparent, so the overlay carries `pointer-events: none` unless the menu is
+  open, and the menu itself animates to `visibility: hidden` so its links leave the tab order.
 
 `GlobalStyle` collapses animation durations under `prefers-reduced-motion`, so individual effects do not each
 need to handle it.
@@ -252,6 +260,9 @@ need to handle it.
 - Render through `renderWithProviders` from `@test/utilities`, which supplies the store and a `MemoryRouter`.
 - Test behaviour, not implementation: what the page shows, what a command does, what the store ends up holding.
 - No snapshots. They passed by existing rather than by asserting anything.
+- jsdom does not run animations, so a `forwards` fill never lands and it will not expand the `animation`
+  shorthand into `animationDelay`. Assert the declared state a component is in, and test the timing against
+  the utility that produces it; check the motion itself in a browser.
 - `vitest.config.ts` is built from `vite.config.ts` with `mergeConfig`, so the alias, the `define`d globals and
   the React plugin cannot drift from the ones the app is built with. Add test-only settings to the override
   object, never by duplicating what Vite already declares.

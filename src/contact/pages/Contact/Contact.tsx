@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 // components
 import Button from '@/platform/components/Button';
-import { GitHubIcon, LinkedInIcon, MailIcon } from '@/platform/components/icons';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '@/platform/icons';
 import Page from '@/platform/components/Page';
 import Paragraph from '@/platform/components/Paragraph';
 import Section from '@/platform/components/Section';

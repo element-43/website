@@ -16,4 +16,3 @@ export { default as SocialLinks } from './SocialLinks';
 export { default as Svg } from './Svg';
 export { default as Text } from './Text';
 export { default as Title } from './Title';
-export * from './icons';
