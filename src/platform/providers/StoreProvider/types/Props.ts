@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 // types
-import type { Store } from '@/types/store';
+import type { Store } from '@/platform/types';
 
 interface Props {
   children: ReactNode;

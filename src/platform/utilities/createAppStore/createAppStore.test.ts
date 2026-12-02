@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 // test utilities
-import { createTestLogger } from '@/test-utilities';
+import { createTestLogger } from '@testutilities';
 
 // types
-import type { Store } from '@/types/store';
+import type { Store } from '@/platform/types';
 
 // utilities
 import createAppStore from './createAppStore';

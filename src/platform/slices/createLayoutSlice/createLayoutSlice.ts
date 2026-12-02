@@ -1,6 +1,6 @@
 // types
 import type { Slice } from './types';
-import type { SliceOptions, StateCreator } from '@/types/store';
+import type { SliceOptions, StateCreator } from '@/platform/types';
 
 const createLayoutSlice: (options: SliceOptions) => StateCreator<Slice> =
   ({ logger }) =>

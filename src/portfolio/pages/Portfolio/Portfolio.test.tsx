@@ -8,7 +8,7 @@ import { PROJECTS } from '@/content/constants';
 import Portfolio from './Portfolio';
 
 // test utilities
-import { renderWithProviders } from '@/test-utilities';
+import { renderWithProviders } from '@testutilities';
 
 describe('<Portfolio />', () => {
   it('should render a card for every project in the JSON data', () => {

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import Page from './Page';
 
 // test utilities
-import { renderWithProviders } from '@/test-utilities';
+import { renderWithProviders } from '@testutilities';
 
 describe('<Page />', () => {
   it('should render its children', () => {

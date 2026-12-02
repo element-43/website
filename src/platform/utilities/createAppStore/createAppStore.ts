@@ -6,7 +6,7 @@ import createEasterEggsSlice from '@/easter-eggs/slices/createEasterEggsSlice';
 import createLayoutSlice from '@/platform/slices/createLayoutSlice';
 
 // types
-import type { SliceOptions, State, Store } from '@/types/store';
+import type { SliceOptions, State, Store } from '@/platform/types';
 
 /**
  * Composes each slice into the application store.

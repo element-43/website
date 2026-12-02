@@ -3,7 +3,7 @@ import { HIGH_SCORE_STORAGE_KEY } from '@/easter-eggs/constants';
 
 // types
 import type { Slice } from './types';
-import type { SliceOptions, StateCreator } from '@/types/store';
+import type { SliceOptions, StateCreator } from '@/platform/types';
 
 // utilities
 import { readHighScore, writeHighScore } from './utilities';

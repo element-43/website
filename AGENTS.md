@@ -106,6 +106,10 @@ site's words should never mean touching a component.
 
 ## Standards
 
+### Markdown
+
+- DO NOT add manual wraps to markdown files.
+
 ### TypeScript
 
 #### Anatomy of a unit
@@ -201,12 +205,11 @@ portfolio/components/Button/
 | `pnpm preview`       | Serves the built bundle.                       |
 | `pnpm lint`          | ESLint.                                        |
 | `pnpm lint:fix`      | ESLint, with fixes applied.                    |
-| `pnpm prettier`      | Checks formatting.                             |
-| `pnpm prettier:fix`  | Rewrites files with Prettier.                  |
+| `pnpm format`  | Rewrites files with Prettier.                  |
 | `pnpm test`          | Runs the suite once.                           |
 | `pnpm test:watch`    | Runs the suite in watch mode.                  |
 | `pnpm test:coverage` | Runs the suite with coverage.                  |
-| `pnpm types:check`   | Type-checks without emitting.                  |
+| `pnpm typecheck`   | Type-checks without emitting.                  |
 
 ## Notes
 

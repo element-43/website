@@ -5,7 +5,7 @@ import { useStore as useZustandStore } from 'zustand';
 import { context } from '@/platform/providers/StoreProvider';
 
 // types
-import type { State } from '@/types/store';
+import type { State } from '@/platform/types';
 
 /**
  * Reads a slice of the application store.

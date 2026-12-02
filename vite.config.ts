@@ -53,7 +53,7 @@ export default defineConfig(({ mode }) => {
       css: false,
       environment: 'jsdom',
       globals: true,
-      include: ['src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.test.{ts,tsx}', 'test/**/*.{ts,tsx}'],
       setupFiles: ['./vitest.setup.ts'],
     },
   };

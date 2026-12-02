@@ -1,11 +1,8 @@
-![Deployment](https://github.com/element-43/website/workflows/Deployment/badge.svg)
-
 # Element 43 Website
 
 The portfolio site for Element 43 Consulting Limited.
 
-Built with [Vite](https://vite.dev/), [React](https://react.dev/), [zustand](https://zustand.docs.pmnd.rs/)
-and [styled-components](https://styled-components.com/), and deployed to GitHub Pages.
+Built with [Vite](https://vite.dev/), [React](https://react.dev/), [zustand](https://zustand.docs.pmnd.rs/) and [styled-components](https://styled-components.com/), and deployed to GitHub Pages.
 
 #### Table of contents
 

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import Button from './Button';
 
 // test utilities
-import { renderWithProviders } from '@/test-utilities';
+import { renderWithProviders } from '@testutilities';
 
 describe('<Button />', () => {
   it('should render a button by default', () => {
