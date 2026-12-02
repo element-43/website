@@ -15,7 +15,7 @@ import About from '@/about/pages/About';
 import Contact from '@/contact/pages/Contact';
 import Home from '@/home/pages/Home';
 import NotFound from '@/not-found/pages/NotFound';
-import Portfolio from '@/portfolio/pages/Portfolio';
+import Services from '@/services/pages/Services';
 
 // providers
 import { StoreProvider } from '@/platform/providers';
@@ -38,7 +38,7 @@ const App: FC<Props> = ({ logger }) => {
           <Routes>
             <Route element={<Home />} path={AppRouteEnum.Home} />
             <Route element={<About />} path={AppRouteEnum.About} />
-            <Route element={<Portfolio />} path={AppRouteEnum.Portfolio} />
+            <Route element={<Services />} path={AppRouteEnum.Services} />
             <Route element={<Contact />} path={AppRouteEnum.Contact} />
             <Route element={<NotFound />} path={AppRouteEnum.GameOver} />
             <Route element={<NotFound />} path="*" />

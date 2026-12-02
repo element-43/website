@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 // components
 import Button from '@/platform/components/Button';
-import { GitHubIcon, LinkedInIcon, MailIcon, XIcon } from '@/platform/components/icons';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '@/platform/components/icons';
 import Page from '@/platform/components/Page';
 import Paragraph from '@/platform/components/Paragraph';
 import Section from '@/platform/components/Section';
@@ -11,7 +11,7 @@ import Text from '@/platform/components/Text';
 import Title from '@/platform/components/Title';
 
 // constants
-import { PROFILE } from '@/content/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { media, palette } from '@/platform/defaults';
@@ -55,55 +55,47 @@ const DetailValue = styled.span`
 `;
 
 const Contact: FC = () => (
-  <Page description={`Get in touch with ${PROFILE.company}.`} title="Contact">
+  <Page description={`Get in touch with ${COMPANY.legalName}.`} title="Contact">
     <Title level={1}>Want to get in touch?</Title>
     <Paragraph>
-      Mail is best. Tell me what you are building, roughly when you need it, and what has already been tried — that is
-      usually enough for me to say whether I can help.
+      Mail is best. Tell us what you are building, roughly when you need it, and what has already been tried — that is
+      usually enough for us to say whether we can help.
     </Paragraph>
 
     <Details>
       <Detail>
         <DetailLabel>Email</DetailLabel>
         <DetailValue>
-          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
         </DetailValue>
       </Detail>
       <Detail>
         <DetailLabel>Based in</DetailLabel>
-        <DetailValue>{PROFILE.location}</DetailValue>
+        <DetailValue>{COMPANY.location}</DetailValue>
       </Detail>
       <Detail>
         <DetailLabel>Availability</DetailLabel>
-        <DetailValue>{PROFILE.availability}</DetailValue>
+        <DetailValue>{COMPANY.availability}</DetailValue>
       </Detail>
       <Detail>
         <DetailLabel>Company</DetailLabel>
         <DetailValue>
-          {PROFILE.company} · {PROFILE.registration}
+          {COMPANY.legalName} · {COMPANY.registration}
         </DetailValue>
       </Detail>
     </Details>
 
     <Section heading="Or if you prefer to socialise" level={3}>
       <Actions>
-        <Button href={`mailto:${PROFILE.email}`}>
+        <Button href={`mailto:${COMPANY.email}`}>
           <MailIcon color={palette.greyScale.white} size="1rem" />
           <ButtonText>Email</ButtonText>
         </Button>
-        <Button
-          href={`https://x.com/messages/compose?recipient_id=${PROFILE.social.xId}`}
-          target="_blank"
-          variant="secondary"
-        >
-          <XIcon color={palette.greyScale.white} size="1rem" />
-          <ButtonText>Message</ButtonText>
-        </Button>
-        <Button href={PROFILE.social.gitHub} target="_blank" variant="secondary">
+        <Button href={COMPANY.social.gitHub} target="_blank" variant="secondary">
           <GitHubIcon color={palette.greyScale.white} size="1rem" />
           <ButtonText>GitHub</ButtonText>
         </Button>
-        <Button href={PROFILE.social.linkedIn} target="_blank" variant="secondary">
+        <Button href={COMPANY.social.linkedIn} target="_blank" variant="secondary">
           <LinkedInIcon color={palette.greyScale.white} size="1rem" />
           <ButtonText>LinkedIn</ButtonText>
         </Button>

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+// constants
+import { MENU_ITEMS } from '@/platform/constants';
+
 // utilities
 import createCommands from './createCommands';
 import resolveCommand from './resolveCommand';
@@ -24,9 +27,8 @@ describe('resolveCommand()', () => {
   });
 
   it('should include a command for every menu route', () => {
-    expect(resolveCommand(commands, '/about')).not.toBeNull();
-    expect(resolveCommand(commands, '/portfolio')).not.toBeNull();
-    expect(resolveCommand(commands, '/contact')).not.toBeNull();
+    MENU_ITEMS.forEach(({ route }) => expect(resolveCommand(commands, route)).not.toBeNull());
+
     expect(resolveCommand(commands, '/home')).not.toBeNull();
   });
 });

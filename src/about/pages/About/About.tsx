@@ -3,15 +3,14 @@ import styled from 'styled-components';
 
 // components
 import Button from '@/platform/components/Button';
-import CardGrid from '@/platform/components/CardGrid';
 import Page from '@/platform/components/Page';
 import Paragraph from '@/platform/components/Paragraph';
 import Section from '@/platform/components/Section';
 import Title from '@/platform/components/Title';
-import { EngagementCard, SkillList } from '@/about/components';
+import { TeamMemberCard } from '@/about/components';
 
 // constants
-import { ENGAGEMENTS, PRINCIPLES, PROFILE, SKILL_GROUPS } from '@/content/constants';
+import { COMPANY, PRINCIPLES, TEAM } from '@/content/constants';
 
 // defaults
 import { palette } from '@/platform/defaults';
@@ -19,6 +18,25 @@ import { palette } from '@/platform/defaults';
 // enums
 import { AppRouteEnum } from '@/platform/enums';
 
+const Detail = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+`;
+const DetailLabel = styled.small`
+  color: ${palette.greyScale.darkGrey};
+  font-size: 1rem;
+  text-transform: uppercase;
+`;
+const Details = styled.div`
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: 1fr;
+  margin: 2rem 0 0;
+`;
+const DetailValue = styled.span`
+  font-size: 1.2rem;
+`;
 const Principle = styled.li`
   font-size: 1.2rem;
   line-height: 1.6rem;
@@ -42,14 +60,20 @@ const Principles = styled.ul`
 `;
 
 const About: FC = () => (
-  <Page description={`About ${PROFILE.name} and ${PROFILE.company}.`} title="About">
-    <Title level={1}>About</Title>
+  <Page description={`About ${COMPANY.legalName}.`} title="About">
+    <Title level={1}>About {COMPANY.name}</Title>
 
-    {PROFILE.intro.map((paragraph, index) => (
+    {COMPANY.intro.map((paragraph, index) => (
       <Paragraph key={`about__intro-${index}`}>{paragraph}</Paragraph>
     ))}
 
-    <Section heading="How I work" level={3}>
+    <Section heading="Team" level={3}>
+      {TEAM.map((member) => (
+        <TeamMemberCard key={`about__team-${member.id}`} member={member} />
+      ))}
+    </Section>
+
+    <Section heading="How we work" level={3}>
       <Principles>
         {PRINCIPLES.map((principle, index) => (
           <Principle key={`about__principle-${index}`}>{principle}</Principle>
@@ -57,22 +81,26 @@ const About: FC = () => (
       </Principles>
     </Section>
 
-    <Section heading="Ways to work together" level={3}>
-      <CardGrid>
-        {ENGAGEMENTS.map((engagement) => (
-          <EngagementCard engagement={engagement} key={`about__engagement-${engagement.id}`} />
-        ))}
-      </CardGrid>
-    </Section>
-
-    <Section heading="The toolbox" level={3}>
-      <SkillList groups={SKILL_GROUPS} />
+    <Section heading="The company" level={3}>
+      <Paragraph>
+        {COMPANY.legalName}. {COMPANY.registration}.
+      </Paragraph>
+      <Details>
+        <Detail>
+          <DetailLabel>Based in</DetailLabel>
+          <DetailValue>{COMPANY.location}</DetailValue>
+        </Detail>
+        <Detail>
+          <DetailLabel>Availability</DetailLabel>
+          <DetailValue>{COMPANY.availability}</DetailValue>
+        </Detail>
+      </Details>
     </Section>
 
     <Section heading="Still reading?" level={3}>
       <Paragraph>
-        {PROFILE.availability}. If the shape of your problem sounds like one of the above, the next step is a short
-        conversation rather than a long proposal.
+        If the shape of your problem sounds like something we do, the next step is a short conversation rather than a
+        long proposal.
       </Paragraph>
       <Button to={AppRouteEnum.Contact}>Get in touch</Button>
     </Section>

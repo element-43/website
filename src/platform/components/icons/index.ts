@@ -8,4 +8,3 @@ export { default as MailIcon } from './MailIcon';
 export { default as MenuIcon } from './MenuIcon';
 export { default as TerminalIcon } from './TerminalIcon';
 export { default as WhatsAppIcon } from './WhatsAppIcon';
-export { default as XIcon } from './XIcon';

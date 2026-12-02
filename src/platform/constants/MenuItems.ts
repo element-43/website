@@ -6,12 +6,12 @@ import type { MenuItem } from '@/platform/types';
 
 const MENU_ITEMS: MenuItem[] = [
   {
-    route: AppRouteEnum.About,
-    title: 'About',
+    route: AppRouteEnum.Services,
+    title: 'Services',
   },
   {
-    route: AppRouteEnum.Portfolio,
-    title: 'Portfolio',
+    route: AppRouteEnum.About,
+    title: 'About',
   },
   {
     route: AppRouteEnum.Contact,

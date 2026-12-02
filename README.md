@@ -75,18 +75,36 @@ Then open `http://localhost:8080`.
 Everything the site says about the business lives in JSON under [`src/content/data`](src/content/data), and is
 bundled at build time — there is no CMS and no runtime fetch. Edit the JSON, and the pages follow.
 
-| File               | Feeds                                                       |
-| ------------------ | ----------------------------------------------------------- |
-| `profile.json`     | The name, tagline, availability, location and social links. |
-| `services.json`    | The "What I do" cards on the home page.                     |
-| `projects.json`    | The portfolio page, and the "Recent work" list at home.     |
-| `skills.json`      | The toolbox on the home and about pages.                    |
-| `engagements.json` | The "Ways to work together" cards on the about page.        |
-| `principles.json`  | The "How I work" list on the about page.                    |
+| File               | Feeds                                                                          |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `company.json`     | The company name, tagline, headline, intro, availability and social links.     |
+| `team.json`        | The team section on the about page, including each member's skills.            |
+| `services.json`    | The services page, and the summary list on the home page.                      |
+| `clients.json`     | The "who we have built for" section on the home page. Empty hides the section. |
+| `engagements.json` | The "ways to work together" cards on the services page.                        |
+| `principles.json`  | The "how we work" list on the about page.                                      |
 
 Each file is typed by a matching interface in [`src/content/types`](src/content/types), so a wrong shape is a
-build error rather than a blank page. Add a project by appending an object to `projects.json`; set `featured`
-to `true` to lift it into the featured grid.
+build error rather than a blank page.
+
+### Adding a client
+
+Append an object to `clients.json`. A client who cannot be named publicly is listed by sector instead — set
+`anonymous` to `true` and the name is never rendered, so it is safe to keep the real one in the file for your
+own reference.
+
+```json
+{
+  "anonymous": false,
+  "id": "acme-logistics",
+  "name": "Acme Logistics",
+  "sector": "Logistics",
+  "summary": "Replaced a spreadsheet with a routing API.",
+  "url": "https://example.com"
+}
+```
+
+`url` is optional; without it the name renders as plain text rather than a link.
 
 ## Project structure
 

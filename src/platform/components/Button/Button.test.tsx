@@ -15,9 +15,9 @@ describe('<Button />', () => {
   });
 
   it('should render a router link when given a route', () => {
-    renderWithProviders(<Button to="/portfolio">See the work</Button>);
+    renderWithProviders(<Button to="/services">See the work</Button>);
 
-    expect(screen.getByRole('link', { name: 'See the work' })).toHaveAttribute('href', '/portfolio');
+    expect(screen.getByRole('link', { name: 'See the work' })).toHaveAttribute('href', '/services');
   });
 
   it('should render an anchor when given a URL', () => {

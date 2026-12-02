@@ -1,6 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+// constants
+import { MENU_ITEMS } from '@/platform/constants';
+
 // components
 import Page from './Page';
 
@@ -10,7 +13,7 @@ import { renderWithProviders } from '@test/utilities';
 describe('<Page />', () => {
   it('should render its children', () => {
     renderWithProviders(
-      <Page title="Portfolio">
+      <Page title="Services">
         <p>Some work</p>
       </Page>
     );
@@ -20,19 +23,17 @@ describe('<Page />', () => {
 
   it('should render a navigation with every menu item', () => {
     renderWithProviders(
-      <Page title="Portfolio">
+      <Page title="Services">
         <p>Some work</p>
       </Page>
     );
 
-    expect(screen.getByRole('link', { name: 'About' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Portfolio' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contact' })).toBeInTheDocument();
+    MENU_ITEMS.forEach(({ title }) => expect(screen.getByRole('link', { name: title })).toBeInTheDocument());
   });
 
   it('should render the footer', () => {
     renderWithProviders(
-      <Page title="Portfolio">
+      <Page title="Services">
         <p>Some work</p>
       </Page>
     );

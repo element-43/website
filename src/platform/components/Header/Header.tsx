@@ -8,7 +8,7 @@ import SocialLinks from '@/platform/components/SocialLinks';
 
 // constants
 import { MENU_ITEMS } from '@/platform/constants';
-import { PROFILE } from '@/content/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { palette } from '@/platform/defaults';
@@ -86,10 +86,10 @@ const Header: FC = () => {
     <Wrapper>
       <Inner>
         <MenuContainer>
-          <HomeLink aria-label={PROFILE.company} to="/">
+          <HomeLink aria-label={COMPANY.legalName} to="/">
             <BannerLogoIcon color={palette.greyScale.white} hoverColor={palette.brand.green500} size="4rem" />
           </HomeLink>
-          <Tagline>{PROFILE.tagline}</Tagline>
+          <Tagline>{COMPANY.tagline}</Tagline>
           <Navigation>
             {MENU_ITEMS.map(({ route, title }) => (
               <MenuItemLink $active={pathname === (route as string)} key={`header__menu-item-${route}`} to={route}>

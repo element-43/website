@@ -40,9 +40,9 @@ describe('createAppStore()', () => {
     });
 
     it('should set and clear the title', () => {
-      store.getState().setTitle('Portfolio');
+      store.getState().setTitle('Services');
 
-      expect(store.getState().title).toBe('Portfolio');
+      expect(store.getState().title).toBe('Services');
 
       store.getState().setTitle(null);
 

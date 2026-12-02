@@ -7,7 +7,7 @@ import Paragraph from '@/platform/components/Paragraph';
 import Title from '@/platform/components/Title';
 
 // constants
-import { PROFILE } from '@/content/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { media, palette } from '@/platform/defaults';
@@ -47,15 +47,15 @@ const Wrapper = styled.div`
 
 const Hero: FC = () => (
   <Wrapper>
-    <Availability>{PROFILE.availability}</Availability>
-    <Title level={1}>{PROFILE.headline}</Title>
-    <Paragraph>{PROFILE.tagline}</Paragraph>
+    <Availability>{COMPANY.availability}</Availability>
+    <Title level={1}>{COMPANY.headline}</Title>
+    <Paragraph>{COMPANY.tagline}</Paragraph>
     <Paragraph>
-      I am {PROFILE.name}, and {PROFILE.company} is the one-engineer consultancy I run from {PROFILE.location}. If you
-      have software that needs building, inheriting or rescuing, that is the job.
+      {COMPANY.name} is a small consultancy working out of {COMPANY.location}. We build web platforms, cloud
+      infrastructure and AI-native products — and we finish them.
     </Paragraph>
     <Actions>
-      <Button to={AppRouteEnum.Portfolio}>See the work</Button>
+      <Button to={AppRouteEnum.Services}>What we do</Button>
       <Button to={AppRouteEnum.Contact} variant="secondary">
         Start a project
       </Button>

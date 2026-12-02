@@ -3,7 +3,7 @@ enum AppRouteEnum {
   Contact = '/contact',
   GameOver = '/game-over',
   Home = '/',
-  Portfolio = '/portfolio',
+  Services = '/services',
 }
 
 export default AppRouteEnum;

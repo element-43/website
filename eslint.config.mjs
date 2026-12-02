@@ -52,7 +52,10 @@ export default [
     rules: {
       ...reactHooksConfig.configs.flat['recommended-latest'].rules,
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', ignoreRestSiblings: true, varsIgnorePattern: '^_' },
+      ],
       'no-restricted-syntax': [
         'error',
         {

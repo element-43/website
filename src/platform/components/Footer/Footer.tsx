@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import SocialLinks from '@/platform/components/SocialLinks';
 
 // constants
-import { PROFILE } from '@/content/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { media, palette } from '@/platform/defaults';
@@ -53,11 +53,11 @@ const Footer: FC = () => {
     <Wrapper>
       <Meta>
         <Note>
-          © {new Date().getFullYear()} {PROFILE.company}. {PROFILE.registration}.
+          © {new Date().getFullYear()} {COMPANY.legalName}. {COMPANY.registration}.
         </Note>
         <Note>Built with too many keystrokes{version ? ` · v${version}` : ''} · press ` for a terminal</Note>
       </Meta>
-      <StyledSocialLinks color={palette.greyScale.darkGrey} hoverColor={palette.brand.purple500} size="1.6rem" />
+      <StyledSocialLinks color={palette.greyScale.darkGrey} pixelColor={palette.brand.purple300} size="1.6rem" />
     </Wrapper>
   );
 };

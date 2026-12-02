@@ -63,9 +63,6 @@ const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, title }) =>
       <meta content={description} property="og:description" />
       <meta content={documentTitle} property="og:title" />
       <meta content="website" property="og:type" />
-      <meta content="summary" name="twitter:card" />
-      <meta content={description} name="twitter:description" />
-      <meta content={documentTitle} name="twitter:title" />
 
       {isTabletAndUp ? <Header /> : <MobileHeader />}
 

@@ -28,10 +28,10 @@ const NotFound: FC = () => (
   <Page description="There is nothing at this address." title="Twilight zone">
     <Title level={1}>Game over</Title>
     <Paragraph>
-      There is nothing at this address. Either the page moved, or you have found a link I forgot to fix.
+      There is nothing at this address. Either the page moved, or you have found a link we forgot to fix.
     </Paragraph>
     <Code>
-      {['> locate page', 'searching...', 'ERR 404: no such page', '> suggest', 'try: /about /portfolio /contact'].join(
+      {['> locate page', 'searching...', 'ERR 404: no such page', '> suggest', 'try: /services /about /contact'].join(
         '\n'
       )}
     </Code>

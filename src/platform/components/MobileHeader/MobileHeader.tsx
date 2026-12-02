@@ -9,7 +9,7 @@ import SocialLinks from '@/platform/components/SocialLinks';
 
 // constants
 import { MENU_ITEMS } from '@/platform/constants';
-import { PROFILE } from '@/content/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { palette } from '@/platform/defaults';
@@ -136,16 +136,16 @@ const MobileHeader: FC = () => {
   return (
     <Wrapper>
       <MenuIconContainer>
-        <Link aria-label={PROFILE.company} to="/">
+        <Link aria-label={COMPANY.legalName} to="/">
           <BannerLogoIcon color={palette.brand.purple500} hoverColor={palette.brand.green500} size="3.4rem" />
         </Link>
-        <IconButton aria-label="Open menu" onClick={openMenu}>
+        <IconButton aria-label="Open menu" onClick={openMenu} type="button">
           <MenuIcon color={palette.brand.purple500} hoverColor={palette.brand.green500} size="2.4rem" />
         </IconButton>
       </MenuIconContainer>
       <Overlay $open={open} $prevOpen={prevOpen}>
         <MenuContainer $open={open} $prevOpen={prevOpen}>
-          <IconButton aria-label="Close menu" onClick={closeMenu}>
+          <IconButton aria-label="Close menu" onClick={closeMenu} type="button">
             <CrossIcon color={palette.greyScale.white} hoverColor={palette.brand.green500} size="2.4rem" />
           </IconButton>
           <Navigation>
