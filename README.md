@@ -78,7 +78,7 @@ bundled at build time — there is no CMS and no runtime fetch. Edit the JSON, a
 | File               | Feeds                                                                          |
 | ------------------ | ------------------------------------------------------------------------------ |
 | `company.json`     | The company name, tagline, headline, intro, availability and social links.     |
-| `team.json`        | The team section on the about page, including each member's skills.            |
+| `team.json`        | The team page, including each member's avatar and skills.                      |
 | `services.json`    | The services page, and the summary list on the home page.                      |
 | `clients.json`     | The "who we have built for" section on the home page. Empty hides the section. |
 | `engagements.json` | The "ways to work together" cards on the services page.                        |
@@ -89,13 +89,10 @@ build error rather than a blank page.
 
 ### Adding a client
 
-Append an object to `clients.json`. A client who cannot be named publicly is listed by sector instead — set
-`anonymous` to `true` and the name is never rendered, so it is safe to keep the real one in the file for your
-own reference.
+Append an object to `clients.json`:
 
 ```json
 {
-  "anonymous": false,
   "id": "acme-logistics",
   "name": "Acme Logistics",
   "sector": "Logistics",
@@ -106,11 +103,25 @@ own reference.
 
 `url` is optional; without it the name renders as plain text rather than a link.
 
+A client who cannot be named publicly is listed by sector instead — add `"anonymous": true` and the name is
+never rendered, so it is safe to keep the real one in the file for your own reference.
+
+### Adding a team member
+
+Drop their photo in `public/avatars` and point `avatar` at it, relative to `public` and with no leading slash
+(`avatars/their_name.jpg`) so it still resolves if the site ever moves to a sub-path. A square image is
+expected; it is cropped to a square either way. The photo is covered by a grid of pixels that are picked away
+to reveal it when the card scrolls into view.
+
+`name`, `role`, `avatar`, `bio`, `preferredOs`, `skills` and `social` are required. `focus` (what they most
+enjoy working on, shown as the strapline under their name) and `freeTime` are optional, and their labels are
+left out entirely when they are absent rather than rendering empty.
+
 ## Project structure
 
 ```
 src/
-├── <feature>/         a slice of the site: about, contact, content, easter-eggs, home, not-found, portfolio
+├── <feature>/         a slice of the site: about, contact, content, easter-eggs, home, not-found, services, team
 │   ├── components/
 │   ├── constants/
 │   ├── data/

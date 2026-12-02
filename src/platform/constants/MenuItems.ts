@@ -14,6 +14,10 @@ const MENU_ITEMS: MenuItem[] = [
     title: 'About',
   },
   {
+    route: AppRouteEnum.Team,
+    title: 'Team',
+  },
+  {
     route: AppRouteEnum.Contact,
     title: 'Contact',
   },

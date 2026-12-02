@@ -4,6 +4,7 @@ enum AppRouteEnum {
   GameOver = '/game-over',
   Home = '/',
   Services = '/services',
+  Team = '/team',
 }
 
 export default AppRouteEnum;

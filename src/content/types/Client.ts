@@ -1,8 +1,9 @@
 interface Client {
   /**
-   * True when the client cannot be named publicly. The sector is shown in place of the name.
+   * Set to true only when the client cannot be named publicly. The sector is shown in place of the name, and
+   * the name is never rendered, so the real one can safely stay in the data file for reference.
    */
-  anonymous: boolean;
+  anonymous?: boolean;
   id: string;
   name: string;
   sector: string;

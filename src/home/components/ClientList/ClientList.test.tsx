@@ -11,7 +11,6 @@ import { renderWithProviders } from '@test/utilities';
 import type { Client } from '@/content/types';
 
 const named: Client = {
-  anonymous: false,
   id: 'acme',
   name: 'Acme Logistics',
   sector: 'Logistics',
@@ -27,6 +26,13 @@ const unnamed: Client = {
 };
 
 describe('<ClientList />', () => {
+  it('should treat a client without the anonymous flag as nameable', () => {
+    renderWithProviders(<ClientList clients={[named]} />);
+
+    expect(screen.getByText(/Acme Logistics/)).toBeInTheDocument();
+    expect(screen.queryByText('Under NDA')).not.toBeInTheDocument();
+  });
+
   it('should render a named client as a link to their site', () => {
     renderWithProviders(<ClientList clients={[named]} />);
 

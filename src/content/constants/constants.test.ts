@@ -35,6 +35,10 @@ describe('content/constants', () => {
     });
   });
 
+  it('should give every team member a preferred OS, which is not optional', () => {
+    TEAM.forEach(({ preferredOs }) => expect(preferredOs).not.toHaveLength(0));
+  });
+
   it('should point every social link at an absolute URL', () => {
     [COMPANY, ...TEAM].forEach(({ social: { gitHub, linkedIn } }) =>
       [gitHub, linkedIn].forEach((url) => expect(url).toMatch(/^https:\/\//))

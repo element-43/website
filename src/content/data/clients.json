@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "id": "discovery-channel",
+    "name": "Discovery Channel",
+    "sector": "Media",
+    "summary": "Built the web-player to stream the 2018 winter Olympics via the Eurosport website."
+  }
+]

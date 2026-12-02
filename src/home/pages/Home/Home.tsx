@@ -67,7 +67,7 @@ const Home: FC = () => (
     <Section heading="Who we are" level={3}>
       <Paragraph>
         {COMPANY.legalName} is deliberately small — the person who scopes your work is the person who writes it. Meet
-        the team, such as it is, on the <RouteLink to={AppRouteEnum.About}>about</RouteLink> page.
+        the team, such as it is, on the <RouteLink to={AppRouteEnum.Team}>team</RouteLink> page.
       </Paragraph>
     </Section>
   </Page>

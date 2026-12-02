@@ -6,11 +6,11 @@ import Button from '@/platform/components/Button';
 import Page from '@/platform/components/Page';
 import Paragraph from '@/platform/components/Paragraph';
 import Section from '@/platform/components/Section';
+import RouteLink from '@/platform/components/RouteLink';
 import Title from '@/platform/components/Title';
-import { TeamMemberCard } from '@/about/components';
 
 // constants
-import { COMPANY, PRINCIPLES, TEAM } from '@/content/constants';
+import { COMPANY, PRINCIPLES } from '@/content/constants';
 
 // defaults
 import { palette } from '@/platform/defaults';
@@ -67,10 +67,11 @@ const About: FC = () => (
       <Paragraph key={`about__intro-${index}`}>{paragraph}</Paragraph>
     ))}
 
-    <Section heading="Team" level={3}>
-      {TEAM.map((member) => (
-        <TeamMemberCard key={`about__team-${member.id}`} member={member} />
-      ))}
+    <Section heading="Who we are" level={3}>
+      <Paragraph>
+        Every engagement is run by the person writing the code. You can read about them on the{' '}
+        <RouteLink to={AppRouteEnum.Team}>team</RouteLink> page.
+      </Paragraph>
     </Section>
 
     <Section heading="How we work" level={3}>

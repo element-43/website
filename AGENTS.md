@@ -2,9 +2,12 @@
 
 ## About This Project
 
-The portfolio site for **Element 43 Consulting Limited** — the independent software engineering, cloud and AI
-consultancy run by Kieran O'Neill. It is a static single-page app deployed to GitHub Pages at
+The site for **Element 43 Consulting Limited** — an independent software engineering, cloud and AI
+consultancy. It is a static single-page app deployed to GitHub Pages at
 [element43.xyz](https://element43.xyz).
+
+It speaks as the company: "we", never "I". Kieran O'Neill is the founder and, for now, the whole team, but he
+appears as a member of it on the team page rather than as the voice of the site.
 
 The design is deliberately retro: a VT323 pixel typeface, a purple-and-green palette, hard edges and offset
 shadows. Keep that voice. Some of it is load-bearing fun — there is a terminal behind the backtick key, a
@@ -90,14 +93,17 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 
 | Directory          | Holds                                                                           |
 | ------------------ | ------------------------------------------------------------------------------- |
-| `src/about/`       | The about page, plus its engagement and skill components.                       |
+| `src/about/`       | The about page: who the company is, how it works, and the company details.      |
+| `src/assets/`      | Files the build imports rather than serves as-is. Currently the VT323 fonts.    |
 | `src/contact/`     | The contact page.                                                               |
 | `src/content/`     | Every piece of site copy, as typed JSON. The only source of words in the build. |
 | `src/easter-eggs/` | The terminal, the Konami code, the barrel roll and the Asteroids game.          |
-| `src/home/`        | The home page, its hero and its service cards.                                  |
+| `src/home/`        | The home page: the hero, the services summary and the client list.              |
 | `src/not-found/`   | The "game over" page, served for any unknown route.                             |
 | `src/platform/`    | The design system, the store, the theme tokens, routing and the app containers. |
-| `src/portfolio/`   | The portfolio page and its project card.                                        |
+| `src/services/`    | The services page, its service cards and its engagement cards.                  |
+| `src/team/`        | The team page, the member card, the skill list and the pixel-reveal avatar.     |
+| `public/`          | Served verbatim: the favicon, and team photos under `public/avatars`.           |
 | `test/`            | The Vitest setup file and the helpers shared by the suite.                      |
 
 ### Inside `src/content/`
@@ -105,6 +111,19 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 `data/*.json` holds the copy; `types/*.ts` describes its shape; `constants/*.ts` imports the JSON, annotates it
 with the type and re-exports it in screaming snake case. Pages read the constants, never the JSON. Changing the
 site's words should never mean touching a component.
+
+| File               | Feeds                                                                 |
+| ------------------ | --------------------------------------------------------------------- |
+| `company.json`     | The company name, tagline, headline, intro, availability and socials. |
+| `team.json`        | The team page: each member's avatar, bio, details and skills.         |
+| `services.json`    | The services page, and the summary list on the home page.             |
+| `clients.json`     | The client list on the home page. An empty array hides the section.   |
+| `engagements.json` | The "ways to work together" cards on the services page.               |
+| `principles.json`  | The "how we work" list on the about page.                             |
+
+A client with `anonymous: true` is listed by sector and the name is never rendered, so the real one can stay
+in the file. On a team member, `focus` and `freeTime` are optional and their labels are omitted when absent;
+everything else is required.
 
 ### Inside `src/platform/`
 
@@ -134,7 +153,7 @@ themselves stay next to the code they cover, in `src/`.
 #### Anatomy of a unit
 
 ```
-portfolio/components/Button/
+platform/components/Button/
 ├── Button.tsx           implementation: default export, named after the directory
 ├── Button.test.tsx      colocated test
 ├── index.ts             barrel: `export { default } from './Button'` plus `export *` for each subdirectory
@@ -199,6 +218,27 @@ Tests may use non-null assertions and declare types inline; nothing else may.
 - Responsive rules use the `media` helper, mobile first.
 - Props that exist only for styling are transient (`$open`, `$variant`), so they do not reach the DOM.
 
+### Motion
+
+Motion here is pixel-art, not material. Timing functions are `steps(n)`; colour and opacity changes snap
+rather than fade. Nothing eases.
+
+| Effect           | Lives in                     | Does                                                               |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------ |
+| Marching squares | `platform/components/Button` | Bars sweep across the button on `steps(8)`, led by a white tip.    |
+| Glyph fill       | `platform/components/Svg`    | Given `pixelColor`, a hover floods the icon from the centre out.   |
+| Pick-away reveal | `team/components/Avatar`     | Tiles covering a photo vanish one by one when the card scrolls in. |
+
+Two rules these share, and any new effect must follow:
+
+- **The glyph fill is clipped to the icon's own path**, so a logo's counters and cut-outs stay empty. That is
+  the whole reason `Svg` takes `path` as a prop rather than as a child — it needs it for the `clipPath` too.
+- **Delays are deterministic**, derived from a cell's position or a fixed hash, never `Math.random`. A render
+  must not reshuffle an animation, and a test must be able to assert the order.
+
+`GlobalStyle` collapses animation durations under `prefers-reduced-motion`, so individual effects do not each
+need to handle it.
+
 ### Testing
 
 - Vitest with Testing Library. Query by role and accessible name; `data-testid` is a last resort.
@@ -229,10 +269,11 @@ branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Creative Rules
 
-- The voice is dry, first person, and slightly self-deprecating. Short sentences. No marketing adjectives, no
-  "leveraging", no "synergies", no exclamation marks.
-- Never invent credentials, clients, testimonials or metrics. Projects link to public repositories; if a claim
-  cannot be checked, it does not go on the site.
+- The voice is dry, first person plural, and slightly self-deprecating. "We", never "I". Short sentences. No
+  marketing adjectives, no "leveraging", no "synergies", no exclamation marks.
+- Never invent credentials, clients, testimonials or metrics. A client goes on the site only when they have
+  agreed to be named, or anonymised by sector; if a claim cannot be checked, it does not go up at all.
+- A team member's bio is third person — the site is talking about them, not as them.
 - The retro styling is the brand: pixel edges, offset shadows, the `>` caret, the terminal green. Resist the
   urge to round a corner.
 - The easter eggs are decoration. Everything they reach must also be reachable through ordinary navigation.
@@ -260,9 +301,12 @@ branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Ask when explicitly needing to update this file.
 - If the design is unclear, ask for clarification.
 - Site copy is data. To change what the site says, edit `src/content/data/*.json` — not a component.
+- The pages are home, services, about, team, contact, and the "game over" page any unknown route falls to.
 - Adding a page means: a feature directory with `pages/<Name>/`, a member of `AppRouteEnum`, a `<Route>` in
   `platform/containers/App`, and an entry in `platform/constants/MenuItems.ts` if it belongs in the navigation.
-  The terminal picks up menu routes automatically.
+  The terminal picks up menu routes automatically, so it needs no change.
+- A team member's photo goes in `public/avatars`, and `avatar` points at it relative to `public` with no
+  leading slash, so it still resolves when `VITE_BASE_URL` is not `/`.
 - Environment variables are documented in `.env.example`. `.env.development` is committed and holds the dev
   defaults; a local `.env` overrides it and is not. `index.html` carries `%VITE_TITLE%` and `%VITE_DESCRIPTION%`
   placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.

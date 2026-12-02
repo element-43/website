@@ -31,9 +31,13 @@ const NotFound: FC = () => (
       There is nothing at this address. Either the page moved, or you have found a link we forgot to fix.
     </Paragraph>
     <Code>
-      {['> locate page', 'searching...', 'ERR 404: no such page', '> suggest', 'try: /services /about /contact'].join(
-        '\n'
-      )}
+      {[
+        '> locate page',
+        'searching...',
+        'ERR 404: no such page',
+        '> suggest',
+        'try: /services /about /team /contact',
+      ].join('\n')}
     </Code>
     <Button to={AppRouteEnum.Home}>Insert coin</Button>
   </Page>
