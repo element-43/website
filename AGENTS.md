@@ -367,4 +367,11 @@ validated as a commit message, and `main` takes squash merges so its history sta
   string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
 - The site is a single-page app on GitHub Pages. `dist/404.html` is a copy of `index.html`, which is what makes
   deep links work on a cold load. Do not remove the `spa-404-fallback` plugin from `vite.config.ts`.
-- `main` is the default branch. `Deploy` and `Release` both run on a push to it.
+- `main` is the default branch. A push to it runs `Release`, and nothing else. semantic-release decides the
+  version from the commits; if it cuts one, the `Release` workflow calls `Deploy` as a reusable workflow and
+  passes it the new tag, so what ships is exactly what was released rather than the commit that triggered the
+  run. `Deploy` has no `push` trigger of its own.
+- A commit that releases nothing deploys nothing. Only the types semantic-release versions — `feat`, `fix`,
+  `perf` and `revert` — reach the site, so a copy change committed as `chore` lands on `main` and stays
+  invisible. Site copy is a `feat` or a `fix`. `Deploy` also takes a `workflow_dispatch` with an optional
+  `ref`, which re-deploys the current release when left blank and any past tag when given one.
