@@ -273,8 +273,31 @@ need to handle it.
 ### Commits
 
 Conventional commits, enforced by commitlint on the message and on the pull request title. semantic-release
-reads them to decide the next version, so the type is what ships a release. The full guide, including the
-branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
+reads them to decide the next version, so the type is what ships a release. Write every commit this way
+without being asked.
+
+```
+type(scope?): subject
+```
+
+| Type       | Covers                                                |
+| ---------- | ----------------------------------------------------- |
+| `build`    | The build system or external dependencies.            |
+| `chore`    | Anything that falls under no other type.              |
+| `ci`       | The CI configuration and its scripts.                 |
+| `docs`     | Documentation only.                                   |
+| `feat`     | A new feature.                                        |
+| `fix`      | A bug fix.                                            |
+| `perf`     | A change that improves performance.                   |
+| `refactor` | A change that neither fixes a bug nor adds a feature. |
+| `revert`   | Reverting an earlier commit.                          |
+| `test`     | Adding missing tests, or correcting existing ones.    |
+
+The scope is optional and goes in parentheses. The subject is present tense and imperative — "add", not
+"added" or "adds" — starts lower case and ends without a full stop. Keep the subject line to 72 characters.
+
+The branch and pull request conventions are in [CONTRIBUTING.md](CONTRIBUTING.md); a pull request title is
+validated as a commit message, and `main` takes squash merges so its history stays 1:1 with pull requests.
 
 ## Engineering Rules
 
