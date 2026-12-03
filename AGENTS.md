@@ -58,7 +58,11 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 │   │   ├── defaults/
 │   │   ├── utilities/
 │   │   └── ...
+│   ├── main.ts          the browser entry
+│   ├── prerender.ts     the build-time entry, rendering a route to markup
 │   └── ...
+├── scripts/
+│   └── prerender.mjs    writes a document per route into dist, after the build
 ├── test/
 │   ├── setup.ts
 │   └── utilities/
@@ -102,6 +106,7 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 | `src/services/`    | The services page, its service cards and its engagement cards.                  |
 | `src/team/`        | The team page, the member card, the skill list and the pixel-reveal avatar.     |
 | `public/`          | Served verbatim: the favicon, `public/avatars` and `public/logos`.              |
+| `scripts/`         | Build steps that run after Vite. Currently the pre-render.                      |
 | `test/`            | The Vitest setup file and the helpers shared by the suite.                      |
 
 ### Inside `src/content/`
@@ -327,8 +332,8 @@ validated as a commit message, and `main` takes squash merges so its history sta
 | `pnpm install`       | Installs dependencies.                                                 |
 | `pnpm dev`           | Starts the dev server on `PORT`, default 8080.                         |
 | `pnpm start`         | An alias for `pnpm dev`.                                               |
-| `pnpm build`         | Builds to `dist`. Does not type-check; `pnpm check` does.              |
-| `pnpm preview`       | Serves the built bundle.                                               |
+| `pnpm build`         | Builds to `dist`, then pre-renders every route. Does not type-check.   |
+| `pnpm preview`       | Serves the built bundle the way GitHub Pages does.                     |
 | `pnpm check`         | Formatting check, lint, type check and tests. Run this before pushing. |
 | `pnpm format`        | Rewrites files with Prettier.                                          |
 | `pnpm format:check`  | Checks formatting without writing.                                     |
@@ -365,8 +370,20 @@ validated as a commit message, and `main` takes squash merges so its history sta
   placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.
   Production builds get them from the `Deploy` workflow; because an unset GitHub variable arrives as an empty
   string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
-- The site is a single-page app on GitHub Pages. `dist/404.html` is a copy of `index.html`, which is what makes
-  deep links work on a cold load. Do not remove the `spa-404-fallback` plugin from `vite.config.ts`.
+- The site is pre-rendered. `pnpm build` runs three steps: the client build, an SSR build of `src/prerender.ts`
+  into `.prerender/`, and `scripts/prerender.mjs`, which writes a real document per route — `dist/index.html`,
+  `dist/about/index.html`, and so on — plus `dist/404.html` from the game-over route. GitHub Pages then serves
+  every page with a 200 and its own copy and metadata in the markup, which is the only reason the site is
+  visible to a crawler that does not run JavaScript. `spa-404-fallback` still seeds `404.html`; the pre-render
+  overwrites it. Do not remove it, and do not reduce the build back to `vite build`.
+- Because the build renders in Node and the bundle hydrates that markup, anything rendered must be identical
+  in both. Keep browser APIs in effects, give a `useSyncExternalStore` a server snapshot the way
+  `useMediaQuery` does, and never derive anything rendered from `Math.random()`, `Date.now()` or a locale —
+  including at module scope, because the SSR and client bundles are separate module instances and each picks
+  its own. A mismatch makes React throw the whole document away and re-render on the client, which silently
+  undoes the pre-render.
+- Check a pre-rendered build with `pnpm preview`, never by opening `dist/index.html`. It mirrors how Pages
+  resolves `/about` to `/about/index.html`, so a deep link that 404s there will 404 in production.
 - `main` is the default branch. A push to it runs `Release`, and nothing else. semantic-release decides the
   version from the commits; if it cuts one, the `Release` workflow calls `Deploy` as a reusable workflow and
   passes it the new tag, so what ships is exactly what was released rather than the commit that triggered the

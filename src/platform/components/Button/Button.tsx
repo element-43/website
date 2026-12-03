@@ -10,10 +10,10 @@ import type { Props } from './types';
 
 // utilities
 import { createButtonStyles } from './utilities';
-import getRandomString from '@/platform/utilities/getRandomString';
 
-// Generated once per module so the hover rules below can target this button's overlay and nothing else.
-const overlayClassName = `button-overlay-${getRandomString(5)}`;
+// Fixed, so the hover rules below can target this button's overlay and nothing else. It must not be
+// generated, because a pre-rendered build and the bundle that hydrates it would each pick their own.
+const overlayClassName = 'button-overlay';
 
 const StyledAnchor = styled.a<{ $variant: Props['variant'] }>`
   ${({ $variant = 'primary' }) => createButtonStyles($variant, overlayClassName)}
