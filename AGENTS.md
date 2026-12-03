@@ -6,9 +6,6 @@ The site for **Element 43 Consulting Limited** — an independent software engin
 consultancy. It is a static single-page app deployed to GitHub Pages at
 [element43.xyz](https://element43.xyz).
 
-It speaks as the company: "we", never "I". Kieran O'Neill is the founder and, for now, the whole team, but he
-appears as a member of it on the team page rather than as the voice of the site.
-
 The design is deliberately retro: a VT323 pixel typeface, a purple-and-green palette, hard edges and offset
 shadows. Keep that voice. Some of it is load-bearing fun — there is a terminal behind the backtick key, a
 Konami code, and a playable Asteroids clone — and none of it is required to use the site.
