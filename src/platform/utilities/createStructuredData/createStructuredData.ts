@@ -1,10 +1,13 @@
 // constants
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/platform/constants';
+import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/platform/constants';
 import { COMPANY } from '@/content/constants';
 
 // types
 import type { StructuredDataNode } from '@/platform/types';
 import type { Options } from './types';
+
+// utilities
+import createAssetUrl from '@/platform/utilities/createAssetUrl';
 
 /**
  * The stable identifiers the graph's nodes refer to each other by. A node is declared once and pointed at
@@ -31,7 +34,15 @@ const createOrganisationNode = (): StructuredDataNode => ({
   },
   description: COMPANY.tagline,
   email: COMPANY.email,
+  // The company number, as it appears on the register. The one claim here a reader can independently check.
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Companies House',
+    value: COMPANY.registrationNumber,
+  },
+  image: createAssetUrl(SHARE_IMAGE.path),
   legalName: COMPANY.legalName,
+  logo: createAssetUrl('favicon.png'),
   name: COMPANY.name,
   sameAs: [COMPANY.social.gitHub, COMPANY.social.linkedIn],
   slogan: COMPANY.headline,

@@ -115,14 +115,14 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 with the type and re-exports it in screaming snake case. Pages read the constants, never the JSON. Changing the
 site's words should never mean touching a component.
 
-| File               | Feeds                                                                    |
-| ------------------ | ------------------------------------------------------------------------ |
-| `company.json`     | The company name, tagline, headline, intro, availability and socials.    |
-| `team.json`        | The team page: each member's avatar, bio, details and skills.            |
-| `services.json`    | The services page, and the summary list on the home page.                |
-| `clients.json`     | The clients page. An empty array also hides the teaser on the home page. |
-| `engagements.json` | The "ways to work together" cards on the services page.                  |
-| `principles.json`  | The "how we work" list on the about page.                                |
+| File               | Feeds                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `company.json`     | The company name, tagline, headline, intro, availability, registration and socials. |
+| `team.json`        | The team page: each member's avatar, bio, details and skills.                       |
+| `services.json`    | The services page, and the summary list on the home page.                           |
+| `clients.json`     | The clients page. An empty array also hides the teaser on the home page.            |
+| `engagements.json` | The "ways to work together" cards on the services page.                             |
+| `principles.json`  | The "how we work" list on the about page.                                           |
 
 A client's `description` says who they are and `delivered` says what we built for them. Both appear on the
 clients page, as a full-width row with the logo to one side.
@@ -391,6 +391,11 @@ validated as a commit message, and `main` takes squash merges so its history sta
   A page adds its own nodes through `structuredData`, built by a utility in the feature that owns the data:
   `createPersonSchema` in `team/`, `createServiceSchema` in `services/`. The company is declared once and
   referred to everywhere else by `ORGANISATION_ID`, so a crawler reading two pages knows it is one company.
+- A link to the site unfurls with `public/og-image.png`, declared by `SHARE_IMAGE` and pointed at by
+  `og:image` and `twitter:image`. It is a design asset, like the favicon, rather than something the build
+  generates: 1200x630, in the brand purple, with the headline set in VT323. Replace the file and the
+  dimensions in `SHARE_IMAGE` together. Both tags need an absolute URL, hence `createAssetUrl` — a share card
+  is built by a server that never saw the page it came from, so a relative path resolves to nothing.
 - Structured data is held to the same rule as the copy: it may only repeat what the content data already
   says. Schema.org will happily accept a founding date, a telephone number, a street address or a review
   rating, and a plausible-looking invention is still an invention — leave a property out rather than fill

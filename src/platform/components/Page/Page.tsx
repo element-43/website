@@ -9,7 +9,8 @@ import MobileHeader from '@/platform/components/MobileHeader';
 import StructuredData from '@/platform/components/StructuredData';
 
 // constants
-import { SITE_DESCRIPTION, SITE_NAME } from '@/platform/constants';
+import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME } from '@/platform/constants';
+import { COMPANY } from '@/content/constants';
 
 // defaults
 import { breakpoints, media, palette } from '@/platform/defaults';
@@ -21,7 +22,7 @@ import { useMediaQuery, usePageTitle } from '@/platform/hooks';
 import type { Props } from './types';
 
 // utilities
-import { createCanonicalUrl, createStructuredData } from '@/platform/utilities';
+import { createAssetUrl, createCanonicalUrl, createStructuredData } from '@/platform/utilities';
 
 const Content = styled.div`
   display: flex;
@@ -68,6 +69,7 @@ const Page: FC<Props> = ({
   const canonicalUrl = createCanonicalUrl(pathname);
   const documentTitle = title === SITE_NAME ? SITE_NAME : `${SITE_NAME} - ${title}`;
   const graph = createStructuredData({ canonicalUrl, description, nodes: structuredData, pageType, title });
+  const shareImageUrl = createAssetUrl(SHARE_IMAGE.path);
 
   usePageTitle(title);
 
@@ -83,6 +85,15 @@ const Page: FC<Props> = ({
       <meta content={documentTitle} property="og:title" />
       <meta content="website" property="og:type" />
       <meta content={canonicalUrl} property="og:url" />
+      <meta content={shareImageUrl} property="og:image" />
+      <meta content={`${SITE_NAME} — ${COMPANY.headline}`} property="og:image:alt" />
+      <meta content={String(SHARE_IMAGE.height)} property="og:image:height" />
+      <meta content="image/png" property="og:image:type" />
+      <meta content={String(SHARE_IMAGE.width)} property="og:image:width" />
+      <meta content="summary_large_image" name="twitter:card" />
+      <meta content={description} name="twitter:description" />
+      <meta content={shareImageUrl} name="twitter:image" />
+      <meta content={documentTitle} name="twitter:title" />
       <StructuredData data={graph} />
 
       {isTabletAndUp ? <Header /> : <MobileHeader />}

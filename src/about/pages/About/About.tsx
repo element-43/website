@@ -84,7 +84,7 @@ const About: FC = () => (
 
     <Section heading="The company" level={3}>
       <Paragraph>
-        {COMPANY.legalName}. {COMPANY.registration}.
+        {COMPANY.legalName}. {COMPANY.registration}, number {COMPANY.registrationNumber}.
       </Paragraph>
       <Details>
         <Detail>
