@@ -27,7 +27,7 @@ describe('<TeamMemberCard />', () => {
   it('should render every detail a member has', () => {
     renderWithProviders(<TeamMemberCard member={member} />);
 
-    expect(screen.getByRole('heading', { level: 4, name: 'Someone Else' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Someone Else' })).toBeInTheDocument();
     expect(screen.getByText('Engineer')).toBeInTheDocument();
     expect(screen.getByText('Self-hosted models.')).toBeInTheDocument();
     expect(screen.getByText('Climbing.')).toBeInTheDocument();

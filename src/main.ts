@@ -1,5 +1,5 @@
 import { createElement } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 
 // components
 import App from '@/platform/containers/App';
@@ -20,11 +20,19 @@ export function onDOMContentLoaded(): void {
     return;
   }
 
-  createRoot(rootElement).render(
-    createElement(App, {
-      logger,
-    })
-  );
+  const app = createElement(App, {
+    logger,
+  });
+
+  // The build pre-renders every route, so in production the root already holds markup to hydrate. An empty
+  // root means a dev server, or a document the pre-render did not produce, and the app mounts from scratch.
+  if (rootElement.hasChildNodes()) {
+    hydrateRoot(rootElement, app);
+
+    return;
+  }
+
+  createRoot(rootElement).render(app);
 }
 
 window.addEventListener('DOMContentLoaded', onDOMContentLoaded);

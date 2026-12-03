@@ -20,7 +20,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/prerender.ts && node scripts/prerender.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "dev": "vite",
     "format": "prettier --write .",

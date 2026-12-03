@@ -24,7 +24,7 @@ export default [
     },
   },
   {
-    ignores: ['dist/', 'node_modules/'],
+    ignores: ['.prerender/', 'dist/', 'node_modules/'],
   },
   {
     rules: {

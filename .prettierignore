@@ -1,3 +1,4 @@
+.prerender
 coverage
 dist
 pnpm-lock.yaml

@@ -28,9 +28,13 @@ const Wrapper = styled.section`
   }
 `;
 
-const Section: FC<Props> = ({ children, heading, level = 3, ...sectionProps }) => (
+const Section: FC<Props> = ({ children, heading, level = 2, size = 3, ...sectionProps }) => (
   <Wrapper {...sectionProps}>
-    {heading && <Heading level={level}>{heading}</Heading>}
+    {heading && (
+      <Heading level={level} size={size}>
+        {heading}
+      </Heading>
+    )}
     {children}
   </Wrapper>
 );

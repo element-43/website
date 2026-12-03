@@ -9,8 +9,16 @@ import { TeamMemberCard } from '@/team/components';
 // constants
 import { COMPANY, TEAM } from '@/content/constants';
 
+// utilities
+import { createPersonSchema } from '@/team/utilities';
+
 const Team: FC = () => (
-  <Page description={`The people behind ${COMPANY.legalName}.`} title="Team">
+  <Page
+    description={`The people behind ${COMPANY.legalName}.`}
+    pageType="AboutPage"
+    structuredData={TEAM.map(createPersonSchema)}
+    title="Team"
+  >
     <Title level={1}>Team</Title>
     <Paragraph>
       {COMPANY.name} is deliberately small. Whoever you speak to will also be the person writes the code or designs the

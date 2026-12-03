@@ -25,7 +25,7 @@ const Code = styled.pre`
 `;
 
 const NotFound: FC = () => (
-  <Page description="There is nothing at this address." title="Twilight zone">
+  <Page description="There is nothing at this address." noIndex title="Twilight zone">
     <Title level={1}>Game over</Title>
     <Paragraph>
       There is nothing at this address. Either the page moved, or you have found a link we forgot to fix.

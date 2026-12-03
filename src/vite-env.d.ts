@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_BASE_URL?: string;
   readonly VITE_DESCRIPTION: string;
   readonly VITE_LOG_LEVEL?: string;
+  readonly VITE_SITE_URL?: string;
   readonly VITE_TITLE: string;
 }
 

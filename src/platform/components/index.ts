@@ -13,6 +13,7 @@ export { default as RollAnimation } from './RollAnimation';
 export { default as RouteLink } from './RouteLink';
 export { default as Section } from './Section';
 export { default as SocialLinks } from './SocialLinks';
+export { default as StructuredData } from './StructuredData';
 export { default as Svg } from './Svg';
 export { default as Text } from './Text';
 export { default as Title } from './Title';

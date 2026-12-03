@@ -117,7 +117,9 @@ const ClientCard: FC<Props> = ({
 
       <Body>
         <Sector>{sector}</Sector>
-        <Heading level={4}>{anonymous ? 'Under NDA' : name}</Heading>
+        <Heading level={2} size={4}>
+          {anonymous ? 'Under NDA' : name}
+        </Heading>
 
         {!anonymous && description && <Description>{description}</Description>}
 

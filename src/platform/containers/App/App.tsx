@@ -1,5 +1,5 @@
 import { type FC, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Route, Routes, StaticRouter } from 'react-router';
 
 // components
 import GlobalStyle from '@/platform/components/GlobalStyle';
@@ -28,27 +28,35 @@ import type { Props } from './types';
 // utilities
 import { createAppStore } from '@/platform/utilities';
 
-const App: FC<Props> = ({ logger }) => {
+const App: FC<Props> = ({ location, logger }) => {
   // Created once, so a re-render never swaps the store out from under the tree.
   const [store] = useState(() => createAppStore({ logger }));
+
+  const tree = (
+    <Shell>
+      <Routes>
+        <Route element={<Home />} path={AppRouteEnum.Home} />
+        <Route element={<About />} path={AppRouteEnum.About} />
+        <Route element={<Services />} path={AppRouteEnum.Services} />
+        <Route element={<Clients />} path={AppRouteEnum.Clients} />
+        <Route element={<Team />} path={AppRouteEnum.Team} />
+        <Route element={<Contact />} path={AppRouteEnum.Contact} />
+        <Route element={<NotFound />} path={AppRouteEnum.GameOver} />
+        <Route element={<NotFound />} path="*" />
+      </Routes>
+    </Shell>
+  );
 
   return (
     <StoreProvider store={store}>
       <GlobalStyle />
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <Shell>
-          <Routes>
-            <Route element={<Home />} path={AppRouteEnum.Home} />
-            <Route element={<About />} path={AppRouteEnum.About} />
-            <Route element={<Services />} path={AppRouteEnum.Services} />
-            <Route element={<Clients />} path={AppRouteEnum.Clients} />
-            <Route element={<Team />} path={AppRouteEnum.Team} />
-            <Route element={<Contact />} path={AppRouteEnum.Contact} />
-            <Route element={<NotFound />} path={AppRouteEnum.GameOver} />
-            <Route element={<NotFound />} path="*" />
-          </Routes>
-        </Shell>
-      </BrowserRouter>
+      {location === undefined ? (
+        <BrowserRouter basename={import.meta.env.BASE_URL}>{tree}</BrowserRouter>
+      ) : (
+        <StaticRouter basename={import.meta.env.BASE_URL} location={location}>
+          {tree}
+        </StaticRouter>
+      )}
     </StoreProvider>
   );
 };

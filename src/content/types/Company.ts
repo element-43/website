@@ -9,6 +9,8 @@ interface Company {
   location: string;
   name: string;
   registration: string;
+  /** The Companies House number, as it appears on the register. */
+  registrationNumber: string;
   social: Social;
   tagline: string;
 }

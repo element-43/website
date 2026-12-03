@@ -12,8 +12,8 @@ import { resolveVariantColors } from '@/platform/components/Button/utilities';
 
 const SQUARE_COUNT = 5;
 
-const Square = styled.span<Props>`
-  background-color: ${({ variant }) => resolveVariantColors(variant).dark};
+const Square = styled.span<{ $variant: Props['variant'] }>`
+  background-color: ${({ $variant }) => resolveVariantColors($variant).dark};
   content: '';
   display: block;
   height: 10px;
@@ -32,7 +32,7 @@ const Square = styled.span<Props>`
   }
 
   &:nth-child(odd)::after {
-    background-color: ${({ variant }) => resolveVariantColors(variant).dark};
+    background-color: ${({ $variant }) => resolveVariantColors($variant).dark};
   }
 
   &:first-child {
@@ -76,7 +76,7 @@ const Wrapper = styled.span`
 const ButtonOverlay: FC<Props> = ({ className, variant }) => (
   <Wrapper className={className}>
     {Array.from({ length: SQUARE_COUNT }, (_, index) => (
-      <Square key={`button-overlay__square-${index}`} variant={variant} />
+      <Square $variant={variant} key={`button-overlay__square-${index}`} />
     ))}
   </Wrapper>
 );

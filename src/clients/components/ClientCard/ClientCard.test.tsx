@@ -37,7 +37,7 @@ describe('<ClientCard />', () => {
   it('should say who the client is and what we built for them', () => {
     renderInList(named);
 
-    expect(screen.getByRole('heading', { level: 4, name: 'Acme Logistics' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Acme Logistics' })).toBeInTheDocument();
     expect(screen.getByText('Logistics')).toBeInTheDocument();
     expect(screen.getByText(named.description!)).toBeInTheDocument();
     expect(screen.getByText('What we built')).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('<ClientCard />', () => {
     const { container } = renderInList(withoutLogo);
 
     expect(container.querySelector('img')).toBeNull();
-    expect(screen.getByRole('heading', { level: 4, name: 'Acme Logistics' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Acme Logistics' })).toBeInTheDocument();
   });
 
   it('should withhold everything identifying for a client under NDA', () => {
@@ -97,7 +97,7 @@ describe('<ClientCard />', () => {
   it('should still show the sector and the work for a client under NDA', () => {
     renderInList({ ...named, anonymous: true });
 
-    expect(screen.getByRole('heading', { level: 4, name: 'Under NDA' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Under NDA' })).toBeInTheDocument();
     expect(screen.getByText('Logistics')).toBeInTheDocument();
     expect(screen.getByText(named.delivered)).toBeInTheDocument();
   });

@@ -15,7 +15,7 @@ describe('<Clients />', () => {
     renderWithProviders(<Clients />, { initialEntries: ['/clients'] });
 
     CLIENTS.filter(({ anonymous }) => !anonymous).forEach(({ name }) =>
-      expect(screen.getByRole('heading', { level: 4, name })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
     );
   });
 

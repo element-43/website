@@ -94,7 +94,9 @@ const TeamMemberCard: FC<Props> = ({
     <Identity>
       <Avatar alt={name} src={avatar} />
       <Header>
-        <Heading level={4}>{name}</Heading>
+        <Heading level={2} size={4}>
+          {name}
+        </Heading>
         <Role>{role}</Role>
         <Socials>
           <SocialLink aria-label={`${name} on GitHub`} href={social.gitHub} rel="noopener noreferrer" target="_blank">
@@ -131,7 +133,9 @@ const TeamMemberCard: FC<Props> = ({
       </Detail>
     </Details>
 
-    <SkillsHeading level={5}>Skills</SkillsHeading>
+    <SkillsHeading level={3} size={5}>
+      Skills
+    </SkillsHeading>
     <SkillList groups={skills} />
   </Wrapper>
 );

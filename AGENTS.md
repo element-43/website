@@ -58,7 +58,11 @@ There is no backend, no CMS and no runtime data fetching. Everything the site sa
 │   │   ├── defaults/
 │   │   ├── utilities/
 │   │   └── ...
+│   ├── main.ts          the browser entry
+│   ├── prerender.ts     the build-time entry, rendering a route to markup
 │   └── ...
+├── scripts/
+│   └── prerender.mjs    writes a document per route into dist, after the build
 ├── test/
 │   ├── setup.ts
 │   └── utilities/
@@ -102,6 +106,7 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 | `src/services/`    | The services page, its service cards and its engagement cards.                  |
 | `src/team/`        | The team page, the member card, the skill list and the pixel-reveal avatar.     |
 | `public/`          | Served verbatim: the favicon, `public/avatars` and `public/logos`.              |
+| `scripts/`         | Build steps that run after Vite. Currently the pre-render.                      |
 | `test/`            | The Vitest setup file and the helpers shared by the suite.                      |
 
 ### Inside `src/content/`
@@ -110,14 +115,14 @@ A Vite alias key matches the key itself, or the key followed by `/`. Write the k
 with the type and re-exports it in screaming snake case. Pages read the constants, never the JSON. Changing the
 site's words should never mean touching a component.
 
-| File               | Feeds                                                                    |
-| ------------------ | ------------------------------------------------------------------------ |
-| `company.json`     | The company name, tagline, headline, intro, availability and socials.    |
-| `team.json`        | The team page: each member's avatar, bio, details and skills.            |
-| `services.json`    | The services page, and the summary list on the home page.                |
-| `clients.json`     | The clients page. An empty array also hides the teaser on the home page. |
-| `engagements.json` | The "ways to work together" cards on the services page.                  |
-| `principles.json`  | The "how we work" list on the about page.                                |
+| File               | Feeds                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `company.json`     | The company name, tagline, headline, intro, availability, registration and socials. |
+| `team.json`        | The team page: each member's avatar, bio, details and skills.                       |
+| `services.json`    | The services page, and the summary list on the home page.                           |
+| `clients.json`     | The clients page. An empty array also hides the teaser on the home page.            |
+| `engagements.json` | The "ways to work together" cards on the services page.                             |
+| `principles.json`  | The "how we work" list on the about page.                                           |
 
 A client's `description` says who they are and `delivered` says what we built for them. Both appear on the
 clients page, as a full-width row with the logo to one side.
@@ -131,19 +136,19 @@ else is required.
 
 ### Inside `src/platform/`
 
-| Directory     | Holds                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| `components/` | The design system.                                                                        |
-| `icons/`      | One unit per icon, each a thin wrapper around `components/Svg`.                           |
-| `constants/`  | Values fixed at build time: the menu, and the site name and description from the env.     |
-| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.               |
-| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                            |
-| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                                           |
-| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                               |
-| `providers/`  | `StoreProvider` and its context.                                                          |
-| `slices/`     | The application and layout slices.                                                        |
-| `types/`      | Shared types, including the store's: `State`, `StateCreator`, `SliceOptions` and `Store`. |
-| `utilities/`  | Pure functions, including `createAppStore` and `createLogger`.                            |
+| Directory     | Holds                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `components/` | The design system.                                                                         |
+| `icons/`      | One unit per icon, each a thin wrapper around `components/Svg`.                            |
+| `constants/`  | Values fixed at build time: the menu, and the site name, description and URL from the env. |
+| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.                |
+| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                             |
+| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                                            |
+| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                                |
+| `providers/`  | `StoreProvider` and its context.                                                           |
+| `slices/`     | The application and layout slices.                                                         |
+| `types/`      | Shared types, including the store's: `State`, `StateCreator`, `SliceOptions` and `Store`.  |
+| `utilities/`  | Pure functions, including `createAppStore`, `createLogger` and `createCanonicalUrl`.       |
 
 ### Inside `test/`
 
@@ -304,6 +309,10 @@ validated as a commit message, and `main` takes squash merges so its history sta
 - Add a dependency only when the alternative is materially worse. `useMediaQuery` replaced `react-responsive`
   in twenty lines; prefer that trade.
 - Comments explain _why_. The code already says what.
+- A heading's `level` is the document's outline and its `size` is how large it looks; `Title` takes both and
+  they come apart wherever the design's scale and the outline disagree. Never under-level a heading to make
+  it smaller — a skipped level is what a screen reader and a crawler both read as a broken structure. A
+  section of a page is an `h2` wearing the third-level scale, which is why `Section` defaults to that.
 - Accessibility is not optional: every icon-only control gets an `aria-label`, every external link gets
   `rel="noopener noreferrer"`, and motion respects `prefers-reduced-motion`.
 - Never commit to git unless asked.
@@ -327,8 +336,8 @@ validated as a commit message, and `main` takes squash merges so its history sta
 | `pnpm install`       | Installs dependencies.                                                 |
 | `pnpm dev`           | Starts the dev server on `PORT`, default 8080.                         |
 | `pnpm start`         | An alias for `pnpm dev`.                                               |
-| `pnpm build`         | Builds to `dist`. Does not type-check; `pnpm check` does.              |
-| `pnpm preview`       | Serves the built bundle.                                               |
+| `pnpm build`         | Builds to `dist`, then pre-renders every route. Does not type-check.   |
+| `pnpm preview`       | Serves the built bundle the way GitHub Pages does.                     |
 | `pnpm check`         | Formatting check, lint, type check and tests. Run this before pushing. |
 | `pnpm format`        | Rewrites files with Prettier.                                          |
 | `pnpm format:check`  | Checks formatting without writing.                                     |
@@ -365,8 +374,54 @@ validated as a commit message, and `main` takes squash merges so its history sta
   placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.
   Production builds get them from the `Deploy` workflow; because an unset GitHub variable arrives as an empty
   string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
-- The site is a single-page app on GitHub Pages. `dist/404.html` is a copy of `index.html`, which is what makes
-  deep links work on a cold load. Do not remove the `spa-404-fallback` plugin from `vite.config.ts`.
+  `VITE_SITE_URL` is read the same way, by `SITE_URL`, and is the origin every canonical URL is built from —
+  set it as a GitHub variable, or the fallback literal is what ships.
+- The site is pre-rendered. `pnpm build` runs three steps: the client build, an SSR build of `src/prerender.ts`
+  into `.prerender/`, and `scripts/prerender.mjs`, which writes a real document per route — `dist/index.html`,
+  `dist/about/index.html`, and so on — plus `dist/404.html` from the game-over route, `dist/sitemap.xml` and
+  `dist/robots.txt`, `dist/site.webmanifest` and `dist/llms.txt`. GitHub Pages then serves every page with a 200 and its own copy and metadata in the
+  markup, which is the only reason the site is visible to a crawler that does not run JavaScript.
+  `spa-404-fallback` still seeds `404.html`; the pre-render overwrites it. Do not remove it, and do not
+  reduce the build back to `vite build`.
+- The sitemap, robots.txt, the manifest and llms.txt are generated, not kept in `public/`, so they are built
+  from the same routes and content data the pages are and cannot fall behind a new page. `createCanonicalUrl` is the single answer to what URL
+  a route lives at, and the canonical tag, `og:url` and the sitemap all go through it. Pages serves a route
+  from its own directory, so that URL is the trailing-slash form — `https://element43.xyz/about/`.
+- A page that should never be a search result passes `noIndex` to `Page`, as the game-over page does, and is
+  left out of the sitemap. That is the only way to keep a route out of the index; everything in
+  `AppRouteEnum` is otherwise pre-rendered and listed.
+- Every page carries one JSON-LD graph, built by `createStructuredData` and rendered by the `StructuredData`
+  component. It always holds the company, the site, the page and — away from the home page — a breadcrumb.
+  A page adds its own nodes through `structuredData`, built by a utility in the feature that owns the data:
+  `createPersonSchema` in `team/`, `createServiceSchema` in `services/`. The company is declared once and
+  referred to everywhere else by `ORGANISATION_ID`, so a crawler reading two pages knows it is one company.
+- The icons and the web app manifest are linked from `index.html` with `%VITE_BASE_URL%` in front of them,
+  which the `html-env-fallbacks` plugin resolves. They must not be relative: a pre-rendered page lives at
+  `/about/`, so `./favicon.png` resolves to `/about/favicon.png` and 404s on every page but the home one.
+  The manifest itself is generated by `createWebManifest`, and its `scope` and `start_url` stay relative to
+  the base so it is valid wherever the site is served from.
+- A link to the site unfurls with `public/og-image.png`, declared by `SHARE_IMAGE` and pointed at by
+  `og:image` and `twitter:image`. It is a design asset, like the favicon, rather than something the build
+  generates: 1200x630, in the brand purple, with the headline set in VT323. Replace the file and the
+  dimensions in `SHARE_IMAGE` together. Both tags need an absolute URL, hence `createAssetUrl` — a share card
+  is built by a server that never saw the page it came from, so a relative path resolves to nothing.
+- `llms.txt` is the whole site as one Markdown file, for an assistant that would rather read that than crawl
+  seven pages. It is built from the content data, never written by hand, so it says exactly what the pages
+  say. The anonymity rule applies to it in full, and more sharply: it is one file read whole, so a client
+  who cannot be named appears there as their sector and their work alone. `anonymity.test.ts` forces an
+  anonymous client through it, because the real data has none to catch a regression with.
+- Structured data is held to the same rule as the copy: it may only repeat what the content data already
+  says. Schema.org will happily accept a founding date, a telephone number, a street address or a review
+  rating, and a plausible-looking invention is still an invention — leave a property out rather than fill
+  it in. `Page` narrows its own type through `pageType` where something truer than `WebPage` exists.
+- Because the build renders in Node and the bundle hydrates that markup, anything rendered must be identical
+  in both. Keep browser APIs in effects, give a `useSyncExternalStore` a server snapshot the way
+  `useMediaQuery` does, and never derive anything rendered from `Math.random()`, `Date.now()` or a locale —
+  including at module scope, because the SSR and client bundles are separate module instances and each picks
+  its own. A mismatch makes React throw the whole document away and re-render on the client, which silently
+  undoes the pre-render.
+- Check a pre-rendered build with `pnpm preview`, never by opening `dist/index.html`. It mirrors how Pages
+  resolves `/about` to `/about/index.html`, so a deep link that 404s there will 404 in production.
 - `main` is the default branch. A push to it runs `Release`, and nothing else. semantic-release decides the
   version from the commits; if it cuts one, the `Release` workflow calls `Deploy` as a reusable workflow and
   passes it the new tag, so what ships is exactly what was released rather than the commit that triggered the

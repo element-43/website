@@ -14,14 +14,14 @@ describe('<Services />', () => {
   it('should render a card for every service in the JSON data', () => {
     renderWithProviders(<Services />, { initialEntries: ['/services'] });
 
-    SERVICES.forEach(({ title }) => expect(screen.getByRole('heading', { level: 4, name: title })).toBeInTheDocument());
+    SERVICES.forEach(({ title }) => expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument());
   });
 
   it('should render a card for every engagement', () => {
     renderWithProviders(<Services />, { initialEntries: ['/services'] });
 
     ENGAGEMENTS.forEach(({ title }) =>
-      expect(screen.getByRole('heading', { level: 4, name: title })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument()
     );
   });
 

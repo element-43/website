@@ -48,7 +48,7 @@ const Home: FC = () => (
   <Page description={COMPANY.tagline} title={SITE_NAME}>
     <Hero />
 
-    <Section heading="What we do" level={3}>
+    <Section heading="What we do">
       <Services>
         {SERVICES.map(({ id, summary, title }) => (
           <ServiceItem key={`home__service-${id}`}>
@@ -62,7 +62,7 @@ const Home: FC = () => (
     </Section>
 
     {CLIENTS.length > 0 && (
-      <Section heading="Who we have built for" level={3}>
+      <Section heading="Who we have built for">
         <Paragraph>
           We have built for teams in {new Intl.ListFormat('en-GB').format(SECTORS)}. The detail, and the names we are
           allowed to print, are on the <RouteLink to={AppRouteEnum.Clients}>clients</RouteLink> page.
@@ -73,7 +73,7 @@ const Home: FC = () => (
       </Section>
     )}
 
-    <Section heading="Who we are" level={3}>
+    <Section heading="Who we are">
       <Paragraph>
         {COMPANY.legalName} is deliberately small — the person who scopes your work is the person who writes it. Meet
         the team, such as it is, on the <RouteLink to={AppRouteEnum.Team}>team</RouteLink> page.

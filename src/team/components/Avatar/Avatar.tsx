@@ -132,7 +132,7 @@ const Avatar: FC<Props> = ({ alt, className, src }) => {
 
   return (
     <Wrapper className={className} ref={wrapperRef}>
-      <Image alt={alt} height={1068} loading="lazy" src={`${import.meta.env.BASE_URL}${src}`} width={1068} />
+      <Image alt={alt} height={324} loading="lazy" src={`${import.meta.env.BASE_URL}${src}`} width={324} />
       {tiles.map(({ delayMs, height, left, tone, top, width }, index) => (
         <Tile
           $delayMs={delayMs}
