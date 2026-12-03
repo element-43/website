@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/element-43/website/compare/v1.0.1...v1.1.0) (2026-12-03)
+
+
+### Features
+
+* make the site legible to search engines and AI crawlers ([#60](https://github.com/element-43/website/issues/60)) ([7985e8c](https://github.com/element-43/website/commit/7985e8c4f189deae9dabf260b861db039d67e73e))
+
 ## [1.0.1](https://github.com/element-43/website/compare/v1.0.0...v1.0.1) (2026-12-03)
 
 
