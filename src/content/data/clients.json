@@ -19,7 +19,7 @@
   },
   {
     "delivered": "Reworked the sign-in flow, A/B testing each change so the effect on member retention was measured rather than assumed.",
-    "description": "A UK renewable energy supplier, until it entered administration in 2021 and its customers transferred to Octopus Energy.",
+    "description": "A former UK renewable energy supplier, which was acquired by Octopus Energy in 2021.",
     "id": "bulb",
     "logo": "logos/bulb.svg",
     "name": "Bulb",
