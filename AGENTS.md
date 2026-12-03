@@ -6,9 +6,6 @@ The site for **Element 43 Consulting Limited** — an independent software engin
 consultancy. It is a static single-page app deployed to GitHub Pages at
 [element43.xyz](https://element43.xyz).
 
-It speaks as the company: "we", never "I". Kieran O'Neill is the founder and, for now, the whole team, but he
-appears as a member of it on the team page rather than as the voice of the site.
-
 The design is deliberately retro: a VT323 pixel typeface, a purple-and-green palette, hard edges and offset
 shadows. Keep that voice. Some of it is load-bearing fun — there is a terminal behind the backtick key, a
 Konami code, and a playable Asteroids clone — and none of it is required to use the site.
@@ -273,8 +270,31 @@ need to handle it.
 ### Commits
 
 Conventional commits, enforced by commitlint on the message and on the pull request title. semantic-release
-reads them to decide the next version, so the type is what ships a release. The full guide, including the
-branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
+reads them to decide the next version, so the type is what ships a release. Write every commit this way
+without being asked.
+
+```
+type(scope?): subject
+```
+
+| Type       | Covers                                                |
+| ---------- | ----------------------------------------------------- |
+| `build`    | The build system or external dependencies.            |
+| `chore`    | Anything that falls under no other type.              |
+| `ci`       | The CI configuration and its scripts.                 |
+| `docs`     | Documentation only.                                   |
+| `feat`     | A new feature.                                        |
+| `fix`      | A bug fix.                                            |
+| `perf`     | A change that improves performance.                   |
+| `refactor` | A change that neither fixes a bug nor adds a feature. |
+| `revert`   | Reverting an earlier commit.                          |
+| `test`     | Adding missing tests, or correcting existing ones.    |
+
+The scope is optional and goes in parentheses. The subject is present tense and imperative — "add", not
+"added" or "adds" — starts lower case and ends without a full stop. Keep the subject line to 72 characters.
+
+The branch and pull request conventions are in [CONTRIBUTING.md](CONTRIBUTING.md); a pull request title is
+validated as a commit message, and `main` takes squash merges so its history stays 1:1 with pull requests.
 
 ## Engineering Rules
 
@@ -347,4 +367,11 @@ branch and pull request conventions, is in [CONTRIBUTING.md](CONTRIBUTING.md).
   string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
 - The site is a single-page app on GitHub Pages. `dist/404.html` is a copy of `index.html`, which is what makes
   deep links work on a cold load. Do not remove the `spa-404-fallback` plugin from `vite.config.ts`.
-- `main` is the default branch. `Deploy` and `Release` both run on a push to it.
+- `main` is the default branch. A push to it runs `Release`, and nothing else. semantic-release decides the
+  version from the commits; if it cuts one, the `Release` workflow calls `Deploy` as a reusable workflow and
+  passes it the new tag, so what ships is exactly what was released rather than the commit that triggered the
+  run. `Deploy` has no `push` trigger of its own.
+- A commit that releases nothing deploys nothing. Only the types semantic-release versions — `feat`, `fix`,
+  `perf` and `revert` — reach the site, so a copy change committed as `chore` lands on `main` and stays
+  invisible. Site copy is a `feat` or a `fix`. `Deploy` also takes a `workflow_dispatch` with an optional
+  `ref`, which re-deploys the current release when left blank and any past tag when given one.

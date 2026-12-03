@@ -1,4 +1,4 @@
-import { type FC, type MouseEvent, useMemo } from 'react';
+import { type FC, type MouseEvent, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import styled, { css, keyframes } from 'styled-components';
 
@@ -30,6 +30,9 @@ const TILE_MS = 32;
 const TONE_MS = 180;
 const CURTAIN_MS = (CURTAIN_COLUMNS * CURTAIN_ROWS - 1) * CURTAIN_STEP_MS;
 const CONTENT_MS = 200;
+/** How long each direction is given before the animation is withdrawn and the declared state takes over. */
+const OPEN_SETTLE_MS = Math.max(CURTAIN_MS + TILE_MS + TONE_MS, CURTAIN_MS + CONTENT_MS);
+const CLOSE_SETTLE_MS = CONTENT_MS + CURTAIN_MS + TILE_MS;
 const TONES = [palette.brand.purple400, palette.brand.purple500, palette.brand.purple600];
 
 const fadeInAnimation = keyframes`
@@ -76,11 +79,11 @@ const Curtain = styled.div<{ $open: boolean }>`
   transition: background-color 0s ${({ $open }) => ($open ? `${CURTAIN_MS + TILE_MS}ms` : '0s')};
 `;
 const CurtainTile = styled.span<{
+  $animating: boolean;
   $delayMs: number;
   $height: number;
   $left: number;
   $open: boolean;
-  $prevOpen: boolean | undefined;
   $tone: number;
   $top: number;
   $width: number;
@@ -100,27 +103,33 @@ const CurtainTile = styled.span<{
   position: absolute;
   top: ${({ $top }) => $top}%;
   width: calc(${({ $width }) => $width}% + 1px);
-  ${({ $delayMs, $open, $prevOpen, $tone }) => {
-    if ($prevOpen === undefined || $prevOpen === $open) {
+  ${({ $animating, $delayMs, $open, $tone }) => {
+    if (!$animating) {
       return '';
     }
 
-    // `both`, so the start state is held through the delay and the end state after it. Opening, the curtain
-    // goes up first and each tile's shade resolves straight after it lands — visible while the curtain is
-    // still assembling, gone by the time the menu fades in. Closing, it waits for the menu to fade before
-    // coming apart.
+    // The fill covers the delay only, and the declaration is withdrawn once the curtain has had its time, so
+    // every tile lands on the opacity and background above — which are already its settled values. Neither
+    // fill can be trusted to land it there on its own: a tab that is not being rendered never starts its
+    // animations, which leaves a backwards fill holding the start state for good, while a forwards fill
+    // outranks the declared state for as long as it is declared, and a run the browser finishes without
+    // committing its last frame then pins the tile where it started. Both show up as tiles left over the
+    // page, in bands, when a hundred-odd of these animate at once.
+    // Opening, the curtain goes up first and each tile's shade resolves straight after it lands — visible
+    // while the curtain is still assembling, gone by the time the menu fades in. Closing, it waits for the
+    // menu to fade before coming apart.
     return $open
       ? css`
           animation:
-            ${TILE_MS}ms steps(1) ${$delayMs}ms both ${tileInAnimation},
-            ${TONE_MS}ms steps(1) ${$delayMs + TILE_MS}ms both ${TONE_ANIMATIONS[$tone] ?? TONE_ANIMATIONS[1]};
+            ${TILE_MS}ms steps(1) ${$delayMs}ms backwards ${tileInAnimation},
+            ${TONE_MS}ms steps(1) ${$delayMs + TILE_MS}ms backwards ${TONE_ANIMATIONS[$tone] ?? TONE_ANIMATIONS[1]};
         `
       : css`
-          animation: ${TILE_MS}ms steps(1) ${CONTENT_MS + $delayMs}ms both ${tileOutAnimation};
+          animation: ${TILE_MS}ms steps(1) ${CONTENT_MS + $delayMs}ms backwards ${tileOutAnimation};
         `;
   }}
 `;
-const MenuContainer = styled.div<{ $open: boolean; $prevOpen: boolean | undefined }>`
+const MenuContainer = styled.div<{ $animating: boolean; $open: boolean; $prevOpen: boolean | undefined }>`
   align-items: flex-end;
   display: none;
   flex: 1;
@@ -128,9 +137,14 @@ const MenuContainer = styled.div<{ $open: boolean; $prevOpen: boolean | undefine
   margin: 2rem 2rem 0;
   position: relative;
   z-index: 1;
-  ${({ $open, $prevOpen }) => {
+  ${({ $animating, $open, $prevOpen }) => {
     if ($prevOpen === undefined || $prevOpen === $open) {
       return '';
+    }
+
+    // Settled: the menu is simply there or it is not, with nothing left running to say otherwise.
+    if (!$animating) {
+      return $open ? 'display: flex; opacity: 1;' : '';
     }
 
     return $open
@@ -198,12 +212,26 @@ const MobileHeader: FC = () => {
   const prevOpen = usePrevious<boolean | undefined>(open);
   const navigate = useNavigate();
   const tiles = useMemo(() => createTiles(CURTAIN_COLUMNS, CURTAIN_ROWS, CURTAIN_STEP_MS), []);
+  const [settledOpen, setSettledOpen] = useState<boolean | undefined>(undefined);
+  const animating = prevOpen !== undefined && prevOpen !== open && settledOpen !== open;
   const handleMenuClick = (route: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
 
     closeMenu();
     void navigate(route);
   };
+
+  // Each direction gets its own window and no longer. After it the animation is taken away and the curtain
+  // is whatever it declares itself to be, so a run the browser never started cannot leave tiles behind.
+  useEffect(() => {
+    if (!animating) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => setSettledOpen(open), open ? OPEN_SETTLE_MS : CLOSE_SETTLE_MS);
+
+    return () => window.clearTimeout(timeout);
+  }, [animating, open]);
 
   return (
     <Wrapper>
@@ -219,11 +247,11 @@ const MobileHeader: FC = () => {
         <Curtain $open={open} aria-hidden="true">
           {tiles.map(({ delayMs, height, left, tone, top, width }, index) => (
             <CurtainTile
+              $animating={animating}
               $delayMs={delayMs}
               $height={height}
               $left={left}
               $open={open}
-              $prevOpen={prevOpen}
               $tone={tone}
               $top={top}
               $width={width}
@@ -231,7 +259,7 @@ const MobileHeader: FC = () => {
             />
           ))}
         </Curtain>
-        <MenuContainer $open={open} $prevOpen={prevOpen}>
+        <MenuContainer $animating={animating} $open={open} $prevOpen={prevOpen}>
           <IconButton aria-label="Close menu" onClick={closeMenu} type="button">
             <CrossIcon color={palette.greyScale.white} hoverColor={palette.brand.green500} size="2.4rem" />
           </IconButton>
