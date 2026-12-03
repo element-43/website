@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/element-43/website/compare/v1.0.0...v1.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* pixels lingering on matrix style animation ([#59](https://github.com/element-43/website/issues/59)) ([97d24c5](https://github.com/element-43/website/commit/97d24c539dcf1224cc7559cda1f8b5895ebf04f2))
+
 # 1.0.0 (2026-12-02)
 
 

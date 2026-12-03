@@ -1,7 +1,7 @@
 {
   "name": "@element-43/website",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Website for Element 43 Consulting Limited.",
   "author": {
