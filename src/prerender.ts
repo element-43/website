@@ -12,7 +12,7 @@ import { AppRouteEnum, LogLevelEnum } from '@/platform/enums';
 import type { PrerenderedPage } from '@/platform/types';
 
 // utilities
-import { createLogger, splitHoistedTags } from '@/platform/utilities';
+import { createLogger, createRobotsTxt, createSitemap, splitHoistedTags } from '@/platform/utilities';
 
 /**
  * Every route the build writes a document for. Taken from the enum, so a new page is pre-rendered without
@@ -25,6 +25,20 @@ export const PRERENDER_ROUTES: string[] = Object.values(AppRouteEnum);
  * address the build did not produce a document for.
  */
 export const NOT_FOUND_ROUTE: string = AppRouteEnum.GameOver;
+
+/**
+ * The sitemap listing every indexable route. The game-over page is left out: it is what a visitor is shown
+ * for an address that does not exist, and it carries `noindex` for the same reason.
+ * @returns {string} the sitemap, as XML.
+ */
+export const createSiteMapXml = (): string =>
+  createSitemap(PRERENDER_ROUTES.filter((route) => route !== NOT_FOUND_ROUTE));
+
+/**
+ * The robots.txt pointing crawlers at the sitemap.
+ * @returns {string} the contents of robots.txt.
+ */
+export const createRobots = (): string => createRobotsTxt();
 
 /**
  * Renders a route to static markup at build time, so the document a crawler is served already holds the

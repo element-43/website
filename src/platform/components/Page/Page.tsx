@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useLocation } from 'react-router';
 import styled from 'styled-components';
 
 // components
@@ -17,6 +18,9 @@ import { useMediaQuery, usePageTitle } from '@/platform/hooks';
 
 // types
 import type { Props } from './types';
+
+// utilities
+import { createCanonicalUrl } from '@/platform/utilities';
 
 const Content = styled.div`
   display: flex;
@@ -50,8 +54,10 @@ const Wrapper = styled.div`
 /**
  * The frame every page sits in: the right header for the viewport, the document metadata, and the footer.
  */
-const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, title }) => {
+const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, noIndex = false, title }) => {
   const isTabletAndUp = useMediaQuery(`(min-width: ${breakpoints.tablet + 1}px)`);
+  const { pathname } = useLocation();
+  const canonicalUrl = createCanonicalUrl(pathname);
   const documentTitle = title === SITE_NAME ? SITE_NAME : `${SITE_NAME} - ${title}`;
 
   usePageTitle(title);
@@ -60,9 +66,14 @@ const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, title }) =>
     <Wrapper>
       <title>{documentTitle}</title>
       <meta content={description} name="description" />
+      <link href={canonicalUrl} rel="canonical" />
+      {noIndex && <meta content="noindex, follow" name="robots" />}
       <meta content={description} property="og:description" />
+      <meta content="en_GB" property="og:locale" />
+      <meta content={SITE_NAME} property="og:site_name" />
       <meta content={documentTitle} property="og:title" />
       <meta content="website" property="og:type" />
+      <meta content={canonicalUrl} property="og:url" />
 
       {isTabletAndUp ? <Header /> : <MobileHeader />}
 

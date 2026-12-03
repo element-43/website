@@ -136,19 +136,19 @@ else is required.
 
 ### Inside `src/platform/`
 
-| Directory     | Holds                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| `components/` | The design system.                                                                        |
-| `icons/`      | One unit per icon, each a thin wrapper around `components/Svg`.                           |
-| `constants/`  | Values fixed at build time: the menu, and the site name and description from the env.     |
-| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.               |
-| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                            |
-| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                                           |
-| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                               |
-| `providers/`  | `StoreProvider` and its context.                                                          |
-| `slices/`     | The application and layout slices.                                                        |
-| `types/`      | Shared types, including the store's: `State`, `StateCreator`, `SliceOptions` and `Store`. |
-| `utilities/`  | Pure functions, including `createAppStore` and `createLogger`.                            |
+| Directory     | Holds                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| `components/` | The design system.                                                                         |
+| `icons/`      | One unit per icon, each a thin wrapper around `components/Svg`.                            |
+| `constants/`  | Values fixed at build time: the menu, and the site name, description and URL from the env. |
+| `containers/` | Components wired to the store or the router: `App`, `Shell`, `ScrollToTop`.                |
+| `defaults/`   | `palette`, `typography`, `breakpoints` and the `media` helper.                             |
+| `enums/`      | `AppRouteEnum`, `LogLevelEnum`.                                                            |
+| `hooks/`      | `useStore`, `useMediaQuery`, `usePageTitle`, `usePrevious`.                                |
+| `providers/`  | `StoreProvider` and its context.                                                           |
+| `slices/`     | The application and layout slices.                                                         |
+| `types/`      | Shared types, including the store's: `State`, `StateCreator`, `SliceOptions` and `Store`.  |
+| `utilities/`  | Pure functions, including `createAppStore`, `createLogger` and `createCanonicalUrl`.       |
 
 ### Inside `test/`
 
@@ -370,12 +370,22 @@ validated as a commit message, and `main` takes squash merges so its history sta
   placeholders, and `SITE_NAME` and `SITE_DESCRIPTION` read the same variables, so the shell and the app agree.
   Production builds get them from the `Deploy` workflow; because an unset GitHub variable arrives as an empty
   string, both the constants and the `html-env-fallbacks` plugin in `vite.config.ts` fall back to a literal.
+  `VITE_SITE_URL` is read the same way, by `SITE_URL`, and is the origin every canonical URL is built from —
+  set it as a GitHub variable, or the fallback literal is what ships.
 - The site is pre-rendered. `pnpm build` runs three steps: the client build, an SSR build of `src/prerender.ts`
   into `.prerender/`, and `scripts/prerender.mjs`, which writes a real document per route — `dist/index.html`,
-  `dist/about/index.html`, and so on — plus `dist/404.html` from the game-over route. GitHub Pages then serves
-  every page with a 200 and its own copy and metadata in the markup, which is the only reason the site is
-  visible to a crawler that does not run JavaScript. `spa-404-fallback` still seeds `404.html`; the pre-render
-  overwrites it. Do not remove it, and do not reduce the build back to `vite build`.
+  `dist/about/index.html`, and so on — plus `dist/404.html` from the game-over route, `dist/sitemap.xml` and
+  `dist/robots.txt`. GitHub Pages then serves every page with a 200 and its own copy and metadata in the
+  markup, which is the only reason the site is visible to a crawler that does not run JavaScript.
+  `spa-404-fallback` still seeds `404.html`; the pre-render overwrites it. Do not remove it, and do not
+  reduce the build back to `vite build`.
+- The sitemap and robots.txt are generated, not kept in `public/`, so they are built from the same route list
+  the documents are and cannot fall behind a new page. `createCanonicalUrl` is the single answer to what URL
+  a route lives at, and the canonical tag, `og:url` and the sitemap all go through it. Pages serves a route
+  from its own directory, so that URL is the trailing-slash form — `https://element43.xyz/about/`.
+- A page that should never be a search result passes `noIndex` to `Page`, as the game-over page does, and is
+  left out of the sitemap. That is the only way to keep a route out of the index; everything in
+  `AppRouteEnum` is otherwise pre-rendered and listed.
 - Because the build renders in Node and the bundle hydrates that markup, anything rendered must be identical
   in both. Keep browser APIs in effects, give a `useSyncExternalStore` a server snapshot the way
   `useMediaQuery` does, and never derive anything rendered from `Math.random()`, `Date.now()` or a locale —

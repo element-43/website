@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-import { NOT_FOUND_ROUTE, PRERENDER_ROUTES, render } from '../.prerender/prerender.js';
+import { NOT_FOUND_ROUTE, PRERENDER_ROUTES, createRobots, createSiteMapXml, render } from '../.prerender/prerender.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = resolve(ROOT, 'dist');
@@ -43,6 +43,11 @@ for (const route of PRERENDER_ROUTES) {
 // Anything the build did not produce a document for. GitHub Pages serves this, with a 404 status, which is
 // the right answer for an address that does not exist and still boots the app for the visitor.
 documents.set(resolve(DIST, '404.html'), createDocument(template, render(NOT_FOUND_ROUTE)));
+
+// Written here rather than kept in `public/`, so the sitemap is built from the same route list the documents
+// are, and robots.txt points at it with whatever origin the build was given.
+documents.set(resolve(DIST, 'sitemap.xml'), createSiteMapXml());
+documents.set(resolve(DIST, 'robots.txt'), createRobots());
 
 for (const [path, document] of documents) {
   await mkdir(dirname(path), { recursive: true });

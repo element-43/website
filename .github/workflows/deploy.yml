@@ -40,6 +40,7 @@ jobs:
         env:
           VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
           VITE_LOG_LEVEL: ${{ vars.VITE_LOG_LEVEL }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
           VITE_TITLE: ${{ vars.VITE_TITLE }}
       - name: '📤 Upload artifact'
         uses: actions/upload-pages-artifact@v3
