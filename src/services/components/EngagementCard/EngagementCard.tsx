@@ -37,7 +37,9 @@ const Heading = styled(Title)`
 const EngagementCard: FC<Props> = ({ engagement: { bestFor, description, duration, title } }) => (
   <Card>
     <Header>
-      <Heading level={4}>{title}</Heading>
+      <Heading level={3} size={4}>
+        {title}
+      </Heading>
       <Pill>{duration}</Pill>
     </Header>
     <Description>{description}</Description>

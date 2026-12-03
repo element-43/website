@@ -15,7 +15,7 @@ describe('<Team />', () => {
     renderWithProviders(<Team />, { initialEntries: ['/team'] });
 
     TEAM.forEach(({ name, role }) => {
-      expect(screen.getByRole('heading', { level: 4, name })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
       expect(screen.getByText(role)).toBeInTheDocument();
     });
   });
@@ -24,7 +24,7 @@ describe('<Team />', () => {
     renderWithProviders(<Team />, { initialEntries: ['/team'] });
 
     TEAM.flatMap(({ skills }) => skills).forEach(({ items, title }) => {
-      expect(screen.getByRole('heading', { level: 5, name: title })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 4, name: title })).toBeInTheDocument();
       // `getAllByText`, because a skill may legitimately belong to more than one group.
       items.forEach((item) => expect(screen.getAllByText(item).length).toBeGreaterThan(0));
     });

@@ -30,7 +30,7 @@ const Services: FC = () => (
       this list, it is still worth asking — the answer is either yes or an honest no.
     </Paragraph>
 
-    <Section heading="Services" level={3}>
+    <Section heading="Services">
       <CardGrid>
         {SERVICES.map((service) => (
           <ServiceCard key={`services__service-${service.id}`} service={service} />
@@ -38,7 +38,7 @@ const Services: FC = () => (
       </CardGrid>
     </Section>
 
-    <Section heading="Ways to work together" level={3}>
+    <Section heading="Ways to work together">
       <Paragraph>
         Three shapes, depending on how well defined the work is. All of them end with you owning the code, the pipeline
         and the knowledge.
@@ -50,7 +50,7 @@ const Services: FC = () => (
       </CardGrid>
     </Section>
 
-    <Section heading="Sound like what you need?" level={3}>
+    <Section heading="Sound like what you need?">
       <Paragraph>{COMPANY.availability}. The next step is a short conversation rather than a long proposal.</Paragraph>
       <Button to={AppRouteEnum.Contact}>Start a project</Button>
     </Section>

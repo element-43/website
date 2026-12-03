@@ -47,7 +47,9 @@ const Outcomes = styled.ul`
 
 const ServiceCard: FC<Props> = ({ service: { description, outcomes, title } }) => (
   <Card>
-    <Title level={4}>{title}</Title>
+    <Title level={3} size={4}>
+      {title}
+    </Title>
     <Description>{description}</Description>
     <Outcomes>
       {outcomes.map((outcome, index) => (

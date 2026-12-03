@@ -12,7 +12,13 @@ import { AppRouteEnum, LogLevelEnum } from '@/platform/enums';
 import type { PrerenderedPage } from '@/platform/types';
 
 // utilities
-import { createLogger, createRobotsTxt, createSitemap, splitHoistedTags } from '@/platform/utilities';
+import {
+  createLogger,
+  createRobotsTxt,
+  createSitemap,
+  createWebManifest,
+  splitHoistedTags,
+} from '@/platform/utilities';
 
 /**
  * Every route the build writes a document for. Taken from the enum, so a new page is pre-rendered without
@@ -39,6 +45,12 @@ export const createSiteMapXml = (): string =>
  * @returns {string} the contents of robots.txt.
  */
 export const createRobots = (): string => createRobotsTxt();
+
+/**
+ * The web app manifest.
+ * @returns {string} the manifest, as JSON.
+ */
+export const createManifest = (): string => createWebManifest();
 
 /**
  * Renders a route to static markup at build time, so the document a crawler is served already holds the

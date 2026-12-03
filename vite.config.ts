@@ -80,7 +80,8 @@ export default defineConfig(({ isPreview, isSsrBuild, mode }) => {
                       env.VITE_DESCRIPTION ||
                         'Element 43 Consulting Limited \u2014 independent software engineering, cloud and AI consultancy.'
                     )
-                    .replaceAll('%VITE_TITLE%', env.VITE_TITLE || 'Element 43'),
+                    .replaceAll('%VITE_TITLE%', env.VITE_TITLE || 'Element 43')
+                    .replaceAll('%VITE_BASE_URL%', env.VITE_BASE_URL || '/'),
                 order: 'pre' as const,
               },
             },

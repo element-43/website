@@ -46,18 +46,41 @@ const Heading5 = styled.h5`
   margin: 0 0 0.4rem;
 `;
 
-const Title: FC<Props> = ({ children, level = 1, ...headingProps }) => {
-  switch (level) {
+const Title: FC<Props> = ({ children, level = 1, size, ...headingProps }) => {
+  // `as` keeps the element the outline needs while the styles follow the scale the design asks for.
+  const as = `h${level}` as const;
+
+  switch (size ?? level) {
     case 2:
-      return <Heading2 {...headingProps}>{children}</Heading2>;
+      return (
+        <Heading2 as={as} {...headingProps}>
+          {children}
+        </Heading2>
+      );
     case 3:
-      return <Heading3 {...headingProps}>{children}</Heading3>;
+      return (
+        <Heading3 as={as} {...headingProps}>
+          {children}
+        </Heading3>
+      );
     case 4:
-      return <Heading4 {...headingProps}>{children}</Heading4>;
+      return (
+        <Heading4 as={as} {...headingProps}>
+          {children}
+        </Heading4>
+      );
     case 5:
-      return <Heading5 {...headingProps}>{children}</Heading5>;
+      return (
+        <Heading5 as={as} {...headingProps}>
+          {children}
+        </Heading5>
+      );
     default:
-      return <Heading1 {...headingProps}>{children}</Heading1>;
+      return (
+        <Heading1 as={as} {...headingProps}>
+          {children}
+        </Heading1>
+      );
   }
 };
 

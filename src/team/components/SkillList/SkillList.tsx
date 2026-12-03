@@ -38,7 +38,9 @@ const SkillList: FC<Props> = ({ groups }) => (
   <Wrapper>
     {groups.map(({ id, items, title }) => (
       <Group key={`skill-list__group-${id}`}>
-        <Heading level={5}>{title}</Heading>
+        <Heading level={4} size={5}>
+          {title}
+        </Heading>
         <Items>
           {items.map((item, index) => (
             <Pill key={`skill-list__group-${id}-item-${index}`}>{item}</Pill>

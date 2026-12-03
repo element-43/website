@@ -1,6 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+// constants
+import { TEAM } from '@/content/constants';
+
 // pages
 import About from './About';
 
@@ -18,6 +21,6 @@ describe('<About />', () => {
     renderWithProviders(<About />, { initialEntries: ['/about'] });
 
     expect(screen.getByRole('link', { name: 'team' })).toHaveAttribute('href', '/team');
-    expect(screen.queryByRole('heading', { level: 4 })).not.toBeInTheDocument();
+    TEAM.forEach(({ name }) => expect(screen.queryByRole('heading', { name })).not.toBeInTheDocument());
   });
 });

@@ -85,7 +85,7 @@ const Contact: FC = () => (
       </Detail>
     </Details>
 
-    <Section heading="Or if you prefer to socialise" level={3}>
+    <Section heading="Or if you prefer to socialise">
       <Actions>
         <Button href={`mailto:${COMPANY.email}`}>
           <MailIcon color={palette.greyScale.white} size="1rem" />

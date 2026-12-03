@@ -6,5 +6,6 @@ export { default as createRobotsTxt } from './createRobotsTxt';
 export { default as createSitemap } from './createSitemap';
 export { default as createStructuredData } from './createStructuredData';
 export { default as createTiles } from './createTiles';
+export { default as createWebManifest } from './createWebManifest';
 export { default as isLocalStorageAvailable } from './isLocalStorageAvailable';
 export { default as splitHoistedTags } from './splitHoistedTags';

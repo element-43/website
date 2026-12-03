@@ -1,7 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-import { NOT_FOUND_ROUTE, PRERENDER_ROUTES, createRobots, createSiteMapXml, render } from '../.prerender/prerender.js';
+import {
+  NOT_FOUND_ROUTE,
+  PRERENDER_ROUTES,
+  createManifest,
+  createRobots,
+  createSiteMapXml,
+  render,
+} from '../.prerender/prerender.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = resolve(ROOT, 'dist');
@@ -48,6 +55,7 @@ documents.set(resolve(DIST, '404.html'), createDocument(template, render(NOT_FOU
 // are, and robots.txt points at it with whatever origin the build was given.
 documents.set(resolve(DIST, 'sitemap.xml'), createSiteMapXml());
 documents.set(resolve(DIST, 'robots.txt'), createRobots());
+documents.set(resolve(DIST, 'site.webmanifest'), createManifest());
 
 for (const [path, document] of documents) {
   await mkdir(dirname(path), { recursive: true });

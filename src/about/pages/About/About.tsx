@@ -67,14 +67,14 @@ const About: FC = () => (
       <Paragraph key={`about__intro-${index}`}>{paragraph}</Paragraph>
     ))}
 
-    <Section heading="Who we are" level={3}>
+    <Section heading="Who we are">
       <Paragraph>
         Every engagement is run by the person writing the code. You can read about them on the{' '}
         <RouteLink to={AppRouteEnum.Team}>team</RouteLink> page.
       </Paragraph>
     </Section>
 
-    <Section heading="How we work" level={3}>
+    <Section heading="How we work">
       <Principles>
         {PRINCIPLES.map((principle, index) => (
           <Principle key={`about__principle-${index}`}>{principle}</Principle>
@@ -82,7 +82,7 @@ const About: FC = () => (
       </Principles>
     </Section>
 
-    <Section heading="The company" level={3}>
+    <Section heading="The company">
       <Paragraph>
         {COMPANY.legalName}. {COMPANY.registration}, number {COMPANY.registrationNumber}.
       </Paragraph>
@@ -98,7 +98,7 @@ const About: FC = () => (
       </Details>
     </Section>
 
-    <Section heading="Still reading?" level={3}>
+    <Section heading="Still reading?">
       <Paragraph>
         If the shape of your problem sounds like something we do, the next step is a short conversation rather than a
         long proposal.
