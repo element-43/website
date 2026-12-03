@@ -1,9 +1,10 @@
 name: 'Deploy'
 
 on:
-  push:
-    branches:
-      - main
+  # called from another workflow: release
+  workflow_call:
+  # so a deploy can be re-run without cutting a release
+  workflow_dispatch:
 
 concurrency:
   cancel-in-progress: false
@@ -12,6 +13,8 @@ concurrency:
 jobs:
   build:
     name: 'Build'
+    permissions:
+      contents: read # to be able to checkout the repository
     runs-on: ubuntu-latest
     steps:
       - name: '🛎 Checkout'

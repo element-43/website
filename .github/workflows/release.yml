@@ -18,6 +18,8 @@ jobs:
       pull-requests: write # to be able to comment on released pull requests
     runs-on: ubuntu-latest
     environment: production
+    outputs:
+      published: ${{ steps.release.outputs.published }}
     steps:
       - name: '🛎 Checkout'
         uses: actions/checkout@v4
@@ -28,6 +30,7 @@ jobs:
         with:
           node-version: '>=26.13 <27'
       - name: '🔖 Release'
+        id: release
         env:
           # appears on the release commits
           GIT_AUTHOR_NAME: kieranroneill
@@ -36,4 +39,27 @@ jobs:
           GIT_COMMITTER_EMAIL: kieran@element43.xyz
           # used to push the release commit and create the tags
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm semantic-release
+        # semantic-release has no "did it release?" output, and the version in package.json is
+        # one of the assets it commits, so comparing it either side of the run is the signal
+        run: |
+          previous_version="$(node --print "require('./package.json').version")"
+          pnpm semantic-release
+          current_version="$(node --print "require('./package.json').version")"
+
+          if [ "$previous_version" != "$curren_version" ]; then
+            echo 'published=true' >>"$GITHUB_OUTPUT"
+          fi
+
+  ##
+  # deploy
+  ##
+
+  deploy:
+    name: 'Deploy'
+    needs: [release]
+    if: needs.release.outputs.published == 'true'
+    permissions:
+      contents: read # to be able to checkout the repository
+      pages: write # to deploy to pages
+      id-token: write # to verify the deployment originates from an appropriate source
+    uses: ./.github/workflows/deploy.yml
