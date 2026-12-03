@@ -5,5 +5,6 @@ export type { default as MenuItem } from './MenuItem';
 export type { default as PrerenderedPage } from './PrerenderedPage';
 export type { default as SliceOptions } from './SliceOptions';
 export type { default as State } from './State';
+export type { default as StructuredDataNode } from './StructuredDataNode';
 export type { default as StateCreator } from './StateCreator';
 export type { default as Store } from './Store';

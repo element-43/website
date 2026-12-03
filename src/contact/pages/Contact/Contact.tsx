@@ -55,7 +55,7 @@ const DetailValue = styled.span`
 `;
 
 const Contact: FC = () => (
-  <Page description={`Get in touch with ${COMPANY.legalName}.`} title="Contact">
+  <Page description={`Get in touch with ${COMPANY.legalName}.`} pageType="ContactPage" title="Contact">
     <Title level={1}>Want to get in touch?</Title>
     <Paragraph>
       Mail is best. Tell us what you are building, roughly when you need it, and what has already been tried — that is

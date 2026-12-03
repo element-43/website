@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import Footer from '@/platform/components/Footer';
 import Header from '@/platform/components/Header';
 import MobileHeader from '@/platform/components/MobileHeader';
+import StructuredData from '@/platform/components/StructuredData';
 
 // constants
 import { SITE_DESCRIPTION, SITE_NAME } from '@/platform/constants';
@@ -20,7 +21,7 @@ import { useMediaQuery, usePageTitle } from '@/platform/hooks';
 import type { Props } from './types';
 
 // utilities
-import { createCanonicalUrl } from '@/platform/utilities';
+import { createCanonicalUrl, createStructuredData } from '@/platform/utilities';
 
 const Content = styled.div`
   display: flex;
@@ -54,11 +55,19 @@ const Wrapper = styled.div`
 /**
  * The frame every page sits in: the right header for the viewport, the document metadata, and the footer.
  */
-const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, noIndex = false, title }) => {
+const Page: FC<Props> = ({
+  children,
+  description = SITE_DESCRIPTION,
+  noIndex = false,
+  pageType,
+  structuredData,
+  title,
+}) => {
   const isTabletAndUp = useMediaQuery(`(min-width: ${breakpoints.tablet + 1}px)`);
   const { pathname } = useLocation();
   const canonicalUrl = createCanonicalUrl(pathname);
   const documentTitle = title === SITE_NAME ? SITE_NAME : `${SITE_NAME} - ${title}`;
+  const graph = createStructuredData({ canonicalUrl, description, nodes: structuredData, pageType, title });
 
   usePageTitle(title);
 
@@ -74,6 +83,7 @@ const Page: FC<Props> = ({ children, description = SITE_DESCRIPTION, noIndex = f
       <meta content={documentTitle} property="og:title" />
       <meta content="website" property="og:type" />
       <meta content={canonicalUrl} property="og:url" />
+      <StructuredData data={graph} />
 
       {isTabletAndUp ? <Header /> : <MobileHeader />}
 

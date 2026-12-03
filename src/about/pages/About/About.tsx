@@ -60,7 +60,7 @@ const Principles = styled.ul`
 `;
 
 const About: FC = () => (
-  <Page description={`About ${COMPANY.legalName}.`} title="About">
+  <Page description={`About ${COMPANY.legalName}.`} pageType="AboutPage" title="About">
     <Title level={1}>About {COMPANY.name}</Title>
 
     {COMPANY.intro.map((paragraph, index) => (

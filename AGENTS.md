@@ -386,6 +386,15 @@ validated as a commit message, and `main` takes squash merges so its history sta
 - A page that should never be a search result passes `noIndex` to `Page`, as the game-over page does, and is
   left out of the sitemap. That is the only way to keep a route out of the index; everything in
   `AppRouteEnum` is otherwise pre-rendered and listed.
+- Every page carries one JSON-LD graph, built by `createStructuredData` and rendered by the `StructuredData`
+  component. It always holds the company, the site, the page and — away from the home page — a breadcrumb.
+  A page adds its own nodes through `structuredData`, built by a utility in the feature that owns the data:
+  `createPersonSchema` in `team/`, `createServiceSchema` in `services/`. The company is declared once and
+  referred to everywhere else by `ORGANISATION_ID`, so a crawler reading two pages knows it is one company.
+- Structured data is held to the same rule as the copy: it may only repeat what the content data already
+  says. Schema.org will happily accept a founding date, a telephone number, a street address or a review
+  rating, and a plausible-looking invention is still an invention — leave a property out rather than fill
+  it in. `Page` narrows its own type through `pageType` where something truer than `WebPage` exists.
 - Because the build renders in Node and the bundle hydrates that markup, anything rendered must be identical
   in both. Keep browser APIs in effects, give a `useSyncExternalStore` a server snapshot the way
   `useMediaQuery` does, and never derive anything rendered from `Math.random()`, `Date.now()` or a locale —

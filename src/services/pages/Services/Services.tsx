@@ -15,8 +15,15 @@ import { COMPANY, ENGAGEMENTS, SERVICES } from '@/content/constants';
 // enums
 import { AppRouteEnum } from '@/platform/enums';
 
+// utilities
+import { createServiceSchema } from '@/services/utilities';
+
 const Services: FC = () => (
-  <Page description={`What ${COMPANY.name} does, and how an engagement works.`} title="Services">
+  <Page
+    description={`What ${COMPANY.name} does, and how an engagement works.`}
+    structuredData={SERVICES.map(createServiceSchema)}
+    title="Services"
+  >
     <Title level={1}>What we do</Title>
     <Paragraph>
       Six things, broadly. Most engagements are one of them; a few are two stitched together. If what you need is not on

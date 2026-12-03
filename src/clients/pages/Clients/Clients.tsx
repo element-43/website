@@ -21,7 +21,7 @@ const List = styled.ul`
 `;
 
 const Clients: FC = () => (
-  <Page description={`The people ${COMPANY.legalName} has built for.`} title="Clients">
+  <Page description={`The people ${COMPANY.legalName} has built for.`} pageType="CollectionPage" title="Clients">
     <Title level={1}>Clients</Title>
     <Paragraph>Who we have built for, and what we built.</Paragraph>
 
