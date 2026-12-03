@@ -379,12 +379,12 @@ validated as a commit message, and `main` takes squash merges so its history sta
 - The site is pre-rendered. `pnpm build` runs three steps: the client build, an SSR build of `src/prerender.ts`
   into `.prerender/`, and `scripts/prerender.mjs`, which writes a real document per route — `dist/index.html`,
   `dist/about/index.html`, and so on — plus `dist/404.html` from the game-over route, `dist/sitemap.xml` and
-  `dist/robots.txt`. GitHub Pages then serves every page with a 200 and its own copy and metadata in the
+  `dist/robots.txt`, `dist/site.webmanifest` and `dist/llms.txt`. GitHub Pages then serves every page with a 200 and its own copy and metadata in the
   markup, which is the only reason the site is visible to a crawler that does not run JavaScript.
   `spa-404-fallback` still seeds `404.html`; the pre-render overwrites it. Do not remove it, and do not
   reduce the build back to `vite build`.
-- The sitemap and robots.txt are generated, not kept in `public/`, so they are built from the same route list
-  the documents are and cannot fall behind a new page. `createCanonicalUrl` is the single answer to what URL
+- The sitemap, robots.txt, the manifest and llms.txt are generated, not kept in `public/`, so they are built
+  from the same routes and content data the pages are and cannot fall behind a new page. `createCanonicalUrl` is the single answer to what URL
   a route lives at, and the canonical tag, `og:url` and the sitemap all go through it. Pages serves a route
   from its own directory, so that URL is the trailing-slash form — `https://element43.xyz/about/`.
 - A page that should never be a search result passes `noIndex` to `Page`, as the game-over page does, and is
@@ -405,6 +405,11 @@ validated as a commit message, and `main` takes squash merges so its history sta
   generates: 1200x630, in the brand purple, with the headline set in VT323. Replace the file and the
   dimensions in `SHARE_IMAGE` together. Both tags need an absolute URL, hence `createAssetUrl` — a share card
   is built by a server that never saw the page it came from, so a relative path resolves to nothing.
+- `llms.txt` is the whole site as one Markdown file, for an assistant that would rather read that than crawl
+  seven pages. It is built from the content data, never written by hand, so it says exactly what the pages
+  say. The anonymity rule applies to it in full, and more sharply: it is one file read whole, so a client
+  who cannot be named appears there as their sector and their work alone. `anonymity.test.ts` forces an
+  anonymous client through it, because the real data has none to catch a regression with.
 - Structured data is held to the same rule as the copy: it may only repeat what the content data already
   says. Schema.org will happily accept a founding date, a telephone number, a street address or a review
   rating, and a plausible-looking invention is still an invention — leave a property out rather than fill

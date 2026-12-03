@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import {
   NOT_FOUND_ROUTE,
   PRERENDER_ROUTES,
+  createLlms,
   createManifest,
   createRobots,
   createSiteMapXml,
@@ -56,6 +57,7 @@ documents.set(resolve(DIST, '404.html'), createDocument(template, render(NOT_FOU
 documents.set(resolve(DIST, 'sitemap.xml'), createSiteMapXml());
 documents.set(resolve(DIST, 'robots.txt'), createRobots());
 documents.set(resolve(DIST, 'site.webmanifest'), createManifest());
+documents.set(resolve(DIST, 'llms.txt'), createLlms());
 
 for (const [path, document] of documents) {
   await mkdir(dirname(path), { recursive: true });

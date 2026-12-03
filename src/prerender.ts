@@ -13,6 +13,7 @@ import type { PrerenderedPage } from '@/platform/types';
 
 // utilities
 import {
+  createLlmsTxt,
   createLogger,
   createRobotsTxt,
   createSitemap,
@@ -51,6 +52,12 @@ export const createRobots = (): string => createRobotsTxt();
  * @returns {string} the manifest, as JSON.
  */
 export const createManifest = (): string => createWebManifest();
+
+/**
+ * The site as one Markdown file, for an assistant that would rather read that than crawl seven pages.
+ * @returns {string} the contents of llms.txt.
+ */
+export const createLlms = (): string => createLlmsTxt();
 
 /**
  * Renders a route to static markup at build time, so the document a crawler is served already holds the

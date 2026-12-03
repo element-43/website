@@ -1,6 +1,7 @@
 export { default as createAppStore } from './createAppStore';
 export { default as createAssetUrl } from './createAssetUrl';
 export { default as createCanonicalUrl } from './createCanonicalUrl';
+export { default as createLlmsTxt } from './createLlmsTxt';
 export { default as createLogger } from './createLogger';
 export { default as createRobotsTxt } from './createRobotsTxt';
 export { default as createSitemap } from './createSitemap';
