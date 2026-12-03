@@ -29,6 +29,12 @@ export default defineConfig((configEnv) =>
         globals: true,
         include: ['src/**/*.test.{ts,tsx}'],
         setupFiles: ['./test/setup.ts'],
+        /**
+         * The first test in a file pays for the module graph and for styled-components serialising a class
+         * per tile — a single `Avatar` is 144 of them. That is comfortable locally and not on a two-core CI
+         * runner, where the default 5s leaves nothing spare. The slow part is jsdom, not the component.
+         */
+        testTimeout: 20_000,
       },
     })
   )
