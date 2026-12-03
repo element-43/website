@@ -2,3 +2,4 @@ coverage
 dist
 pnpm-lock.yaml
 src/assets
+CHANGELOG.md

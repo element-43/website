@@ -3,8 +3,18 @@ name: 'Deploy'
 on:
   # called from another workflow: release
   workflow_call:
+    inputs:
+      ref:
+        description: 'The tag, branch or SHA to deploy. Defaults to the commit that started the run.'
+        required: false
+        type: string
   # so a deploy can be re-run without cutting a release
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'The tag, branch or SHA to deploy. Defaults to the commit that started the run.'
+        required: false
+        type: string
 
 concurrency:
   cancel-in-progress: false
@@ -19,6 +29,10 @@ jobs:
     steps:
       - name: '🛎 Checkout'
         uses: actions/checkout@v4
+        with:
+          # a reusable workflow sees the caller's commit, which could predate a release commit, so
+          # the release passes its tag to deploy exactly what it released
+          ref: ${{ inputs.ref }}
       - name: '🔧 Setup'
         uses: ./.github/actions/use-pnpm-dependencies
       - name: '🏗️ Build'

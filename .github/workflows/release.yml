@@ -20,6 +20,7 @@ jobs:
     environment: production
     outputs:
       published: ${{ steps.release.outputs.published }}
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - name: '🛎 Checkout'
         uses: actions/checkout@v4
@@ -46,8 +47,9 @@ jobs:
           pnpm semantic-release
           current_version="$(node --print "require('./package.json').version")"
 
-          if [ "$previous_version" != "$curren_version" ]; then
+          if [ "$previous_version" != "$current_version" ]; then
             echo 'published=true' >>"$GITHUB_OUTPUT"
+            echo "tag=v$current_version" >>"$GITHUB_OUTPUT"
           fi
 
   ##
@@ -63,3 +65,5 @@ jobs:
       pages: write # to deploy to pages
       id-token: write # to verify the deployment originates from an appropriate source
     uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.release.outputs.tag }}
